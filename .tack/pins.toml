@@ -1,0 +1,48 @@
+[shorturls]
+# gh = "github:{path}"
+denful = "github:denful/{path}"
+nixcom = "github:nix-community/{path}"
+
+[all_follow]
+nixpkgs = ["nixpkgs-lib", "nixpkgs"]
+
+[omit_inputs]
+names = ["flake-compat", "tack:cachix"]
+
+# signers name the public keys pins can require, as an ssh key line, an
+# armored pgp key, a file under .tack holding either, or an array of those.
+# `tack signer add <name> --github <user>` fills one in from GitHub
+[signers]
+# alice = "ssh-ed25519 AAAA..."
+
+# default fetch_mode for fetch pins ("eval" or "build")
+# [tack]
+# fetch_mode = "build"
+# type = "fetch"
+
+[inputs]
+
+[inputs.nixpkgs]
+url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
+
+[inputs.den]
+url = "denful:den"
+
+[inputs.import-tree]
+url = "denful:import-tree"
+
+[inputs.den-diagram]
+url = "denful:den-diagram"
+
+[inputs.impermanence]
+url = "nixcom:impermanence"
+
+[inputs.disko]
+url = "nixcom:disko"
+
+[inputs.wrappers]
+url = "nixcom:nix-wrapper-modules"
+
+
+[tack]
+recomposable = true
