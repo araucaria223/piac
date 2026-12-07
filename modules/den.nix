@@ -30,4 +30,6 @@
       };
     }
   ];
+
+  den.default.includes = [  den.batteries.flake-scope ];
 }
