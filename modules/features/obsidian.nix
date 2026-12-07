@@ -1,30 +1,33 @@
-{den, inputs, self, ...}: {
-  den.aspects.obsidian = {
+{den, inputs, ...}: {
+  den.aspects.obsidian = let
+    wrapper = { wlib, pkgs, ... }: {
+      imports = [wlib.modules.default];
+      package = pkgs.obsidian;
+
+      runtimePkgs = [
+        (pkgs.texliveSmall.withPackages (ps:
+          with ps; [
+            luatex
+            lualatex-math
+          ]))
+        pkgs.pandoc
+      ];
+    };
+  in {
     includes = [
       (den.batteries.unfree ["obsidian"])
+
+      ({host, user}: {
+        user = {pkgs, ...}: {
+          packages = [(den.batteries.wrapped pkgs wrapper { })];
+        };
+
+        persistHome.directories = [".config/obsidian"];
+      })
     ];
 
-    persistHome = ".config/obsidian";
-
     packages = {pkgs, ...}: {
-      obsidian = inputs.wrappers.lib.wrapPackage
-        ({ wlib, ... }: {
-          inherit pkgs;
-          package = pkgs.obsidian;
-
-          runtimePkgs = [
-            (pkgs.texliveSmall.withPackages (ps:
-              with ps; [
-                luatex
-                lualatex-math
-              ]))
-            pkgs.pandoc
-          ];
-        });
-    };
-
-    user = {pkgs, ...}: {
-      packages = [self.packages.${pkgs.stdenv.hostPlatform.system}.obsidian];
+      obsidian = den.batteries.wrapped pkgs wrapper { };
     };
   };
 
