@@ -7,6 +7,7 @@
   den.aspects.impermanence = {
     includes = [
       den.aspects.impermanence.collect
+      den.aspects.impermanence.collect-home
       den.aspects.impermanence.rollback-btrfs
     ];
 
@@ -34,15 +35,19 @@
   };
 
   den.aspects.impermanence.collect = {
-    nixos = { user, persist, persistHome, lib, ... }: {
+    nixos = { persist, lib, ... }: {
       environment.persistence."/persist" = {
-        directories = lib.unique (lib.concatMap (e: e.directories or []) persist);
+        directories = lib.unique (lib.concatMap (e: e.directories or [ ]) persist);
         files = lib.unique (lib.concatMap (e: e.files or [ ]) persist);
+      };
+    };
+  };
 
-        users.${user.name} = {
-          directories = lib.unique (lib.concatMap (e: e.directories or []) persistHome);
-          files = lib.unique (lib.concatMap (e: e.files or []) persistHome);
-        };
+  den.aspects.impermanence.collect-home = { host, user }: {
+    nixos = { persistHome, lib, ... }: {
+      environment.persistence."/persist".users.${user.userName} = {
+        directories = lib.unique (lib.concatMap (e: e.directories or [ ]) persistHome);
+        files = lib.unique (lib.concatMap (e: e.files or [ ]) persistHome);
       };
     };
   };
