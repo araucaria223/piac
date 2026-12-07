@@ -28,6 +28,10 @@ url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz"
 [inputs.den]
 url = "denful:den"
 
+[inputs.gen]
+url = "github:sini/gen"
+frozen = "857e01c2b5830673dc13fdc07a3f77fb5cf62343"
+
 [inputs.import-tree]
 url = "denful:import-tree"
 
@@ -42,7 +46,6 @@ url = "nixcom:disko"
 
 [inputs.wrappers]
 url = "nixcom:nix-wrapper-modules"
-
 
 [tack]
 recomposable = true

@@ -3,6 +3,7 @@
     "den": "github:denful/den",
     "den-diagram": "github:denful/den-diagram",
     "disko": "github:nix-community/disko",
+    "gen": "github:sini/gen/857e01c2b5830673dc13fdc07a3f77fb5cf62343",
     "impermanence": "github:nix-community/impermanence",
     "import-tree": "github:denful/import-tree",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz",
@@ -33,6 +34,15 @@
     "rev": "b4b178f363e2e301a6137d734414b1c0182690aa",
     "narHash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ=",
     "lastModified": 1796026689,
+    "public": true
+  },
+  "gen": {
+    "type": "github",
+    "owner": "sini",
+    "repo": "gen",
+    "rev": "857e01c2b5830673dc13fdc07a3f77fb5cf62343",
+    "narHash": "sha256-YGUxlPIp0OoHVakGjntY6fKqRPF6pvQYR3+9Mq3ARU8=",
+    "lastModified": 1795509907,
     "public": true
   },
   "impermanence": {
