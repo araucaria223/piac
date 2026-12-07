@@ -1,6 +1,6 @@
-{den, lib, ...}: {
+{den, lib, inputs, ...}: {
   den.aspects.kitty = let
-    wrapper = {pkgs, wlib, config, ...}: {
+    wrapper = inputs.wrappers.lib.evalModule ({pkgs, wlib, config, ...}: {
       imports = [wlib.wrapperModules.kitty];
 
       options.theme = lib.mkOption {
@@ -54,21 +54,28 @@
           color15 = palette.base03;
         };
       };
-    };
+    });
   in {
     includes = [
       ({host, user}: {
         user = {pkgs, ...}: {
           packages = [
-            (den.batteries.wrapped pkgs wrapper { 
-              theme = den.batteries.theme host.settings.theme.slug; })
+           # (den.batteries.wrapped pkgs wrapper { 
+           #   theme = den.batteries.theme host.settings.theme.slug; })
+           (wrapper.config.wrap {
+            inherit pkgs;
+            theme = den.batteries.theme host.settings.theme.slug;
+           })
           ];
         };
       })
     ];
 
     packages = {pkgs, ...}: {
-      kitty = den.batteries.wrapped pkgs wrapper { };
+    #  kitty = den.batteries.wrapped pkgs wrapper { 
+    #    theme = den.batteries.theme.default;
+    #  };
+      kitty = wrapper.config.wrap { inherit pkgs; };
     };
   };
 
