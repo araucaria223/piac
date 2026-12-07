@@ -1,5 +1,6 @@
 {
   "$declared": {
+    "basix": "github:notashelf/basix",
     "den": "github:denful/den",
     "den-diagram": "github:denful/den-diagram",
     "disko": "github:nix-community/disko",
@@ -8,6 +9,15 @@
     "import-tree": "github:denful/import-tree",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz",
     "wrappers": "github:nix-community/nix-wrapper-modules"
+  },
+  "basix": {
+    "type": "github",
+    "owner": "notashelf",
+    "repo": "basix",
+    "rev": "a456c62c45bb2b4795a861362876db6ec9710912",
+    "narHash": "sha256-QFB/YAuQ0VaAhIF7EG95jedyYu3FWsRqo3p+/RN8/mY=",
+    "lastModified": 1795865503,
+    "public": true
   },
   "den": {
     "type": "github",

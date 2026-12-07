@@ -47,5 +47,8 @@ url = "nixcom:disko"
 [inputs.wrappers]
 url = "nixcom:nix-wrapper-modules"
 
+[inputs.basix]
+url = "github:notashelf/basix"
+
 [tack]
 recomposable = true
