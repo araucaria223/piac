@@ -4,7 +4,9 @@
   outputs =
     { self, ... }@args:
     let
-      inputs = (import ./.tack) { overrides = args.tackOverrides or { }; };
+      inputs = (import ./.tack) { overrides = args.tackOverrides or { }; } // {
+        inherit self;
+      };
     in
     (inputs.nixpkgs.lib.evalModules {
       modules = [ (inputs.import-tree ./modules) ];
