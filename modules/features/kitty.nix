@@ -76,11 +76,11 @@
     {
       includes = [
         ({ host, user }: {
-          user = { pkgs, ... }: {
+          user = { pkgs, theme, ... }: {
             packages = [
               (wrapper.config.wrap {
                 inherit pkgs;
-                theme = den.batteries.theme host.settings.theme.slug;
+                theme = builtins.head theme;
               })
             ];
           };
