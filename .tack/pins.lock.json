@@ -8,6 +8,7 @@
     "impermanence": "github:nix-community/impermanence",
     "import-tree": "github:denful/import-tree",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz",
+    "treefmt-nix": "github:numtide/treefmt-nix",
     "wrappers": "github:nix-community/nix-wrapper-modules"
   },
   "basix": {
@@ -79,6 +80,15 @@
     "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
     "narHash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4=",
     "lastModified": 1796087880
+  },
+  "treefmt-nix": {
+    "type": "github",
+    "owner": "numtide",
+    "repo": "treefmt-nix",
+    "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
+    "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
+    "lastModified": 1796678579,
+    "public": true
   },
   "wrappers": {
     "type": "github",

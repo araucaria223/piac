@@ -50,5 +50,8 @@ url = "nixcom:nix-wrapper-modules"
 [inputs.basix]
 url = "github:notashelf/basix"
 
+[inputs.treefmt-nix]
+url = "github:numtide/treefmt-nix"
+
 [tack]
 recomposable = true
