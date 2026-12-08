@@ -10,18 +10,32 @@
     default = { };
   };
 
-  config.den.aspects.fmt.flake = {
-    flake.formatter = lib.genAttrs den.systems (
-      system:
-      let
-        pkgs = inputs.nixpkgs.legacyPackages.${system};
-      in
-      (inputs.treefmt-nix.lib.evalModule pkgs {
-        projectRootFile = "flake.nix";
-        programs.nixfmt.enable = true;
-      }).config.build.wrapper
-    );
+  options.flake.checks = lib.mkOption {
+    type = lib.types.lazyAttrsOf lib.types.raw;
+    default = { };
   };
 
-  config.den.schema.flake.includes = [ den.aspects.fmt ];
+  config.flake.formatter = lib.genAttrs den.systems (
+    system: inputs.self.checks.${system}.pre-commit-check.formatter
+  );
+
+  config.flake.checks = lib.genAttrs den.systems (system: {
+    pre-commit-check = inputs.git-hooks.lib.${system}.run {
+      src = inputs.self;
+      hooks.nixfmt.enable = true;
+    };
+  });
+
+  config.flake.devShells = lib.genAttrs den.systems (system: {
+    default =
+      let
+        pkgs = inputs.nixpkgs.legacyPackages.${system};
+        inherit (inputs.self.checks.${system}.pre-commit-check) shellHook enabledPackages;
+      in
+      pkgs.mkShell {
+        inherit shellHook;
+        buildInputs = enabledPackages;
+      };
+  });
+
 }

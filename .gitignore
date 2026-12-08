@@ -1,3 +1,4 @@
 result*
 *.mmd
 *.svg
+/.pre-commit-config.yaml

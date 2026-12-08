@@ -50,8 +50,8 @@ url = "nixcom:nix-wrapper-modules"
 [inputs.basix]
 url = "github:notashelf/basix"
 
-[inputs.treefmt-nix]
-url = "github:numtide/treefmt-nix"
+[inputs.git-hooks]
+url = "github:cachix/git-hooks.nix"
 
 [tack]
 recomposable = true
