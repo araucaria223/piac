@@ -5,6 +5,7 @@
     settings = {
       disk.btrfs-luks.device = "/dev/nvme0n1";
       impermanence.wipeRootOnBoot = true;
+      theme.slug = "nord";
     };
   };
 
@@ -12,8 +13,6 @@
     includes = [
       den.aspects.impermanence
       den.aspects.disk.btrfs-luks
-
-      den.aspects.theme
 
       den.aspects.security
       den.aspects.desktop

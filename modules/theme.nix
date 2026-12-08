@@ -1,4 +1,9 @@
-{ inputs, lib, ... }:
+{
+  inputs,
+  lib,
+  den,
+  ...
+}:
 let
   defaultSlug = "everforest";
 
@@ -8,6 +13,8 @@ let
   };
 in
 {
+  den.quirks.theme.description = "Resolved base16 theme attrset";
+
   den.batteries.theme = {
     name = "theme";
     meta.aspect-chain = [
@@ -33,4 +40,6 @@ in
       })
     ];
   };
+
+  den.schema.host.includes = [ den.aspects.theme ];
 }
