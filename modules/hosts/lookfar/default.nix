@@ -18,6 +18,7 @@
       den.aspects.security
       den.aspects.desktop
 
+      den.aspects.wireless
     ];
 
     nixos = { pkgs, ... }: {
