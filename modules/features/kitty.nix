@@ -60,8 +60,6 @@
       ({host, user}: {
         user = {pkgs, ...}: {
           packages = [
-           # (den.batteries.wrapped pkgs wrapper { 
-           #   theme = den.batteries.theme host.settings.theme.slug; })
            (wrapper.config.wrap {
             inherit pkgs;
             theme = den.batteries.theme host.settings.theme.slug;
@@ -72,9 +70,6 @@
     ];
 
     packages = {pkgs, ...}: {
-    #  kitty = den.batteries.wrapped pkgs wrapper { 
-    #    theme = den.batteries.theme.default;
-    #  };
       kitty = wrapper.config.wrap { inherit pkgs; };
     };
   };
