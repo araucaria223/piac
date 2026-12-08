@@ -12,49 +12,64 @@ let
   # A reserved key whose `settings` holds real option declarations is an aspect
   # named like a class or quirk: its settings would otherwise vanish, with only a
   # "does not exist" error at the definition.
-  hasOptions = v:
-    builtins.isAttrs v
-    && (v._type or null == "option" || lib.any hasOptions (builtins.attrValues v));
-  collides = isRoot: k: v:
+  hasOptions =
+    v:
+    builtins.isAttrs v && (v._type or null == "option" || lib.any hasOptions (builtins.attrValues v));
+  collides =
+    isRoot: k: v:
     !isRoot && reserved k && builtins.isAttrs v && hasOptions (v.settings or { });
 
   # `settings` is either a bare attrset of options, or a module with
   # options / config / imports.
-  reshape = raw:
-    if raw ? options || raw ? config || raw ? imports
-    then raw
-    else { options = raw; };
+  reshape = raw: if raw ? options || raw ? config || raw ? imports then raw else { options = raw; };
 
-  hasSettingsDeep = isRoot: node:
+  hasSettingsDeep =
+    isRoot: node:
     builtins.isAttrs node
-    && (node ? settings
-        || lib.any (k:
-             let v = node.${k} or null; in
-             (!(skipKey isRoot k) && hasSettingsDeep false v) || collides isRoot k v)
-             (builtins.attrNames node));
+    && (
+      node ? settings
+      || lib.any (
+        k:
+        let
+          v = node.${k} or null;
+        in
+        (!(skipKey isRoot k) && hasSettingsDeep false v) || collides isRoot k v
+      ) (builtins.attrNames node)
+    );
 
   # One submodule per aspect-tree node. A node can carry its own settings
   # and also be the parent of aspects that do.
-  nodeModule = path: node:
+  nodeModule =
+    path: node:
     let
       isRoot = path == [ ];
       own = reshape (node.settings or { });
-      children = lib.filterAttrs (k: v:
-        (!(skipKey isRoot k) && builtins.isAttrs v && hasSettingsDeep false v)
-        || collides isRoot k v) node;
+      children = lib.filterAttrs (
+        k: v: (!(skipKey isRoot k) && builtins.isAttrs v && hasSettingsDeep false v) || collides isRoot k v
+      ) node;
     in
     {
       imports = own.imports or [ ];
       config = own.config or { };
-      options = (own.options or { }) // lib.mapAttrs (name: child:
-        if collides isRoot name child then
-          throw "den settings: aspect `${lib.concatStringsSep "." (path ++ [ name ])}` declares settings, but `${name}` is a registered ${if (den.quirks or { }) ? ${name} then "quirk" else "class"}, so den reads it as that data and its settings would be dropped. Rename the aspect or the ${if (den.quirks or { }) ? ${name} then "quirk" else "class"}."
-        else
-          mkOption {
-            type = types.submodule (nodeModule (path ++ [ name ]) child);
-            default = { };
-            description = "Settings under ${name}";
-          }) children;
+      options =
+        (own.options or { })
+        // lib.mapAttrs (
+          name: child:
+          if collides isRoot name child then
+            throw "den settings: aspect `${
+              lib.concatStringsSep "." (path ++ [ name ])
+            }` declares settings, but `${name}` is a registered ${
+              if (den.quirks or { }) ? ${name} then "quirk" else "class"
+            }, so den reads it as that data and its settings would be dropped. Rename the aspect or the ${
+              if (den.quirks or { }) ? ${name} then "quirk" else "class"
+            }."
+          else
+            mkOption {
+              type = types.submodule (nodeModule (path ++ [ name ]) child);
+              default = { };
+              description = "Settings under ${name}";
+            }
+        ) children;
     };
 in
 types.submodule (nodeModule [ ] (den.aspects or { }))

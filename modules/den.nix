@@ -1,6 +1,11 @@
-{ inputs, den, lib, ... }:
 {
-  imports = with inputs.den; [ 
+  inputs,
+  den,
+  lib,
+  ...
+}:
+{
+  imports = with inputs.den; [
     flakeModule
     flakeOutputs.apps
     flakeOutputs.packages
@@ -31,5 +36,5 @@
     }
   ];
 
-  den.default.includes = [  den.batteries.flake-scope ];
+  den.default.includes = [ den.batteries.flake-scope ];
 }

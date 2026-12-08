@@ -1,4 +1,4 @@
-{inputs, lib, ...}: {
+{ inputs, lib, ... }: {
   den.aspects.disk.btrfs-luks = {
     settings.device = lib.mkOption {
       type = lib.types.str;
@@ -20,7 +20,7 @@
             type = "filesystem";
             format = "vfat";
             mountpoint = "/boot";
-            mountOptions = ["umask=0077"];
+            mountOptions = [ "umask=0077" ];
           };
         };
 
@@ -33,7 +33,11 @@
             settings.allowDiscards = true;
             content = {
               type = "btrfs";
-              extraArgs = ["-L" "nixos" "-f"];
+              extraArgs = [
+                "-L"
+                "nixos"
+                "-f"
+              ];
 
               postCreateHook = ''
                 MNTPOINT=$(mktmp -d)
@@ -42,29 +46,35 @@
                 btrfs subvolume snapshot -r "$MNTPOINT/root" "$MNTPOINT/root-blank"
               '';
 
-              subvolumes = let 
-                opts = ["compress=zstd" "discard=async" "noatime"];
-              in {
-                "/root" = {
-                  mountpoint = "/";
-                  mountOptions = opts;
-                };
+              subvolumes =
+                let
+                  opts = [
+                    "compress=zstd"
+                    "discard=async"
+                    "noatime"
+                  ];
+                in
+                {
+                  "/root" = {
+                    mountpoint = "/";
+                    mountOptions = opts;
+                  };
 
-                "/persist" = {
-                  mountpoint = "/persist";
-                  mountOptions = ["subvol=persist"] ++ opts;
-                };
+                  "/persist" = {
+                    mountpoint = "/persist";
+                    mountOptions = [ "subvol=persist" ] ++ opts;
+                  };
 
-                "/nix" = {
-                  mountpoint = "/nix";
-                  mountOptions = ["subvol=nix"] ++ opts;   
-                };
+                  "/nix" = {
+                    mountpoint = "/nix";
+                    mountOptions = [ "subvol=nix" ] ++ opts;
+                  };
 
-                "/swap" = {
-                  mountpoint = "/.swapvol";
-                  swap.swapfile.size = "16G";
+                  "/swap" = {
+                    mountpoint = "/.swapvol";
+                    swap.swapfile.size = "16G";
+                  };
                 };
-              };
             };
           };
         };
