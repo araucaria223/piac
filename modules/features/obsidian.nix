@@ -1,10 +1,6 @@
 { den, inputs, ... }: {
-  den.schema.flake-system.includes = [ den.aspects.obsidian ];
-  den.default.includes = [ den.aspects.obsidian.host ];
-
   den.aspects.obsidian = den.batteries.wrap {
     name = "obsidian";
-    themed = false;
     includes = [
       (den.batteries.unfree [ "obsidian" ])
 

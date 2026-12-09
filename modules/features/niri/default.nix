@@ -1,24 +1,11 @@
 { inputs, den, ... }: {
-  den.schema.flake-system.includes = [ den.aspects.niri ];
-  den.default.includes = [ den.aspects.niri.host ];
-
   den.aspects.niri = den.batteries.wrap {
     name = "niri";
-    extraArgs =
-      {
-        pkgs,
-        host ? null,
-      }:
-      if host == null then
-        {
-          terminal = (den.aspects.foot.packages { inherit pkgs; }).foot;
-          noctalia = (den.aspects.noctalia.packages { inherit pkgs; }).noctalia;
-        }
-      else
-        {
-          terminal = den.aspects.foot.host.packages."foot-${host.name}";
-          noctalia = den.aspects.noctalia.host.packages."noctalia-${host.name}";
-        };
+
+    includes = [
+      den.aspects.noctalia
+      den.aspects.foot
+    ];
 
     wrapperModule =
       {
@@ -34,21 +21,18 @@
           ./_binds.nix
         ];
 
-        options = {
-          theme = lib.mkOption { };
-          terminal = lib.mkOption { };
-          noctalia = lib.mkOption { };
-        };
-
-        config.extraSettings = [
+        extraSettings = [
           { animations.slowdown = 0.5; }
         ];
 
-        config.settings = {
+        settings = {
           include = ./shaders/pixelate.kdl;
 
+          xwayland-satellite.path = lib.getExe pkgs.xwayland-satellite;
+
           spawn-at-startup = [
-            (lib.getExe config.noctalia)
+            "noctalia"
+            "foot --server"
           ];
 
           hotkey-overlay.skip-at-startup = _: { };

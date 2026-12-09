@@ -10,7 +10,7 @@
       ipc =
         args:
         [
-          config.noctalia
+          "noctalia"
           "msg"
         ]
         ++ args;
@@ -65,7 +65,7 @@
       };
 
       "Mod+Return" = norepeat "Terminal" {
-        spawn = [ (lib.getExe config.terminal) ];
+        spawn = [ "footclient" ];
       };
 
       "Mod+Shift+L" = norepeat "Lock screen" {

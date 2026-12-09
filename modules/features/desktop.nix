@@ -2,7 +2,11 @@
   den.aspects.desktop = {
     includes = [
       den.aspects.obsidian
-      den.aspects.foot
+      den.aspects.kitty
+
+      den.aspects.fish
+
+      den.aspects.niri
     ];
   };
 }
