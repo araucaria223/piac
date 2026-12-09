@@ -7,7 +7,7 @@ nixcom = "github:nix-community/{path}"
 nixpkgs = ["nixpkgs-lib", "nixpkgs"]
 
 [omit_inputs]
-names = ["flake-compat", "tack:cachix"]
+names = ["flake-compat", "tack:cachix", "home-manager"]
 
 # signers name the public keys pins can require, as an ssh key line, an
 # armored pgp key, a file under .tack holding either, or an array of those.
