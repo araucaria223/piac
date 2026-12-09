@@ -18,32 +18,44 @@
       {
         name,
         wrapperModule,
-        extraArgs ? { },
+        extraArgs ? (
+          {
+            pkgs,
+            host ? null,
+          }:
+          { }
+        ),
+        includes ? [ ],
+        themed ? true,
       }:
       let
         wrapper = inputs.wrappers.lib.evalModule wrapperModule;
+        themeArg = theme: lib.optionalAttrs themed { inherit theme; };
       in
       {
+        inherit includes;
+
         # default package variant
         packages = { pkgs, ... }: {
           ${name} = wrapper.config.wrap (
             {
               inherit pkgs;
-              theme = den.batteries.theme.default;
             }
-            // extraArgs
+            // (themeArg den.batteries.theme.default)
+            // extraArgs { inherit pkgs; }
           );
         };
 
         # per-host package variant
         host = { host }: {
           packages = { pkgs, theme, ... }: {
-            "${name}-${host.name}" =
-              wrapper.config.wrap {
+            "${name}-${host.name}" = wrapper.config.wrap (
+              {
                 inherit pkgs;
-                theme = builtins.head theme;
               }
-              // extraArgs;
+              // (themeArg builtins.head theme)
+              // extraArgs { inherit pkgs host; }
+            );
           };
         };
 
