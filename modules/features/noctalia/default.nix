@@ -1,6 +1,27 @@
 { inputs, den, ... }: {
   den.aspects.noctalia = den.batteries.wrap {
     name = "noctalia";
+    includes = [
+      ({ host }: {
+        nixos.services = {
+          upower.enable = true;
+          power-profiles-daemon.enable = true;
+          libinput.enable = true;
+        };
+      })
+
+      ({ host, user }: {
+        persistHome = {
+          directories = [ ".local/state/noctalia/notification_history_assets" ];
+          files = [
+            ".local/state/noctalia/notification_history.json"
+            ".local/state/noctalia/usage_counts.json"
+            ".local/state/noctalia/recently_used.json"
+          ];
+        };
+      })
+    ];
+
     wrapperModule = { wlib, ... }: {
       imports = [
         wlib.wrapperModules.noctalia

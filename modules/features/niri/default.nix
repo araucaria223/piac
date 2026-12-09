@@ -5,6 +5,15 @@
     includes = [
       den.aspects.noctalia
       den.aspects.foot
+
+      ({ host }: {
+        nixos = { config, ... }: {
+          programs.niri = {
+            enable = true;
+            package = config.wrappers.niri.wrapper;
+          };
+        };
+      })
     ];
 
     wrapperModule =
