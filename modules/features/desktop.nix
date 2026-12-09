@@ -7,6 +7,7 @@
       den.aspects.fish
 
       den.aspects.niri
+      den.aspects.psst
     ];
   };
 }
