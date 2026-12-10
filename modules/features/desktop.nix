@@ -8,6 +8,8 @@
 
       den.aspects.niri
       den.aspects.psst
+
+      den.aspects.stremio
     ];
 
     user = { pkgs, ... }: {
