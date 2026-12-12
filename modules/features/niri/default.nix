@@ -41,7 +41,10 @@
 
           spawn-at-startup = [
             "noctalia"
-            "foot --server"
+            [
+              "foot"
+              "--server"
+            ]
           ];
 
           hotkey-overlay.skip-at-startup = _: { };
