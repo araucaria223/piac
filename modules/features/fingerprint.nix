@@ -2,7 +2,7 @@
   den.aspects.fingerprint = {
     nixos.services.fprintd.enable = true;
 
-    persist.directories = [
+    persist.system.directories = [
       {
         directory = "/var/lib/fprint";
         mode = "0700";

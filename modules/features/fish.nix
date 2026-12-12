@@ -11,8 +11,9 @@
           };
         };
 
-        user = { config, ... }: {
+        user = { config, pkgs, ... }: {
           shell = config.wrappers.fish.wrapper;
+          packages = [ pkgs.nix-output-monitor ];
         };
       })
     ];

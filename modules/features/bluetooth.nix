@@ -5,6 +5,6 @@
       powerOnBoot = false;
     };
 
-    persist.directories = "/var/lib/bluetooth";
+    persist.system.directories = [ "/var/lib/bluetooth" ];
   };
 }

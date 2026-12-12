@@ -10,7 +10,7 @@
         packages = [ pkgs.stremio-service ];
       };
 
-      persistHome.directories = [
+      persist.home.directories = [
         ".stremio-server"
         ".local/share/stremio"
       ];

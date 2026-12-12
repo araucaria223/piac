@@ -11,7 +11,7 @@
       })
 
       ({ host, user }: {
-        persistHome = {
+        persist.home = {
           directories = [ ".local/state/noctalia/notification_history_assets" ];
           files = [
             ".local/state/noctalia/notification_history.json"

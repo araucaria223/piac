@@ -5,7 +5,7 @@
       wifi.powersave = true;
     };
 
-    persist.directories = [
+    persist.system.directories = [
       "/etc/NetworkManager/system-connections"
     ];
   };
