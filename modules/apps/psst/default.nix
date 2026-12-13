@@ -1,6 +1,19 @@
-{ den, ... }: {
+{ den, lib, ... }: {
   den.aspects.psst = den.batteries.wrap {
     name = "psst";
+
+    provides = { config, ... }: {
+      niri.settings =
+        let
+          psst = lib.getExe' config.wrappers.psst.wrapper;
+        in
+        {
+          spawn-at-startup = [
+            (psst "psst-keyring-prompter")
+            (psst "psst-polkit-agent")
+          ];
+        };
+    };
 
     wrapperModule = { config, ... }: {
       imports = [ ./_module.nix ];
