@@ -10,5 +10,8 @@
     };
   };
 
-  den.schema.host.includes = [ den.aspects.host-defaults ];
+  den.schema.host.includes = [
+    den.aspects.host-defaults
+    den.batteries.mutual-provider
+  ];
 }
