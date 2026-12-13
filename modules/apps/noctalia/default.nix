@@ -22,7 +22,9 @@
       })
     ];
 
-    provides.niri = import ./_niri-integration.nix;
+    provides = { config, lib, ... }: {
+      niri = import ./_niri-integration.nix { inherit config lib; };
+    };
 
     wrapperModule = { wlib, ... }: {
       imports = [

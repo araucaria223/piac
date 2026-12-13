@@ -1,18 +1,55 @@
+{ config, lib }:
+let
+  noctalia = lib.getExe config.wrappers.noctalia.wrapper;
+
+  ipc =
+    args:
+    [
+      noctalia
+      "msg"
+    ]
+    ++ args;
+in
 {
   settings.spawn-at-startup = [
-    "noctalia"
+    noctalia
   ];
+
+  settings.window-rules = [
+    {
+      matches = [
+        { app-id = "dev.noctalia.Noctalia"; }
+      ];
+      open-floating = true;
+      default-column-width = {
+        fixed = 1080;
+      };
+      default-window-height = {
+        fixed = 920;
+      };
+    }
+  ];
+
+  settings.layer-rules = [
+    {
+      matches = [
+        { namespace = "^noctalia-backdrop"; }
+      ];
+      place-within-backdrop = true;
+    }
+  ];
+
+  settings.switch-events = {
+    lid-close = {
+      spawn = ipc [
+        "session"
+        "lock-and-suspend"
+      ];
+    };
+  };
 
   settings.binds =
     let
-      ipc =
-        args:
-        [
-          "noctalia"
-          "msg"
-        ]
-        ++ args;
-
       norepeat = title: content: _: {
         inherit content;
         props = {
