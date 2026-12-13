@@ -1,4 +1,4 @@
-{ lib, ... }: {
+{ den, lib, ... }: {
   den.aspects.host-defaults = { host }: {
     nixos.networking.hostName = lib.mkDefault host.name;
   };
