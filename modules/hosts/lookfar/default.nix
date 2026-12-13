@@ -10,21 +10,20 @@
   };
 
   den.aspects.lookfar = {
-    includes = [
-      den.aspects.impermanence
+    includes = with den.aspects; [
+      impermanence
 
-      den.aspects.security
-      den.aspects.desktop
+      security
+      desktop
 
-      den.aspects.wireless
-      den.aspects.bluetooth
-      den.aspects.fingerprint
-      den.aspects.foot
-      den.aspects.nh
+      wireless
+      bluetooth
+      fingerprint
+      foot
+      nh
     ];
 
     nixos = { pkgs, ... }: {
-      boot.loader.grub.enable = false;
       boot.loader.systemd-boot.enable = true;
 
       nix.settings.experimental-features = [
