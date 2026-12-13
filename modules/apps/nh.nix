@@ -1,25 +1,10 @@
 { inputs, den, ... }: {
-  den.aspects.nh =
-    let
-      nh = inputs.wrappers.wrappers.nh.eval {
-        flake = inputs.self.outPath;
-      };
-    in
-    {
-      includes = [
-        ({ host, user }: {
-          user = { pkgs, ... }: {
-            packages = [
-              (nh.config.wrap { inherit pkgs; })
-            ];
-          };
-        })
-      ];
+  den.aspects.nh = den.batteries.wrap {
+    name = "nh";
 
-      packages = { pkgs, ... }: {
-        nh = nh.config.wrap { inherit pkgs; };
-      };
+    wrapperModule = { wlib, ... }: {
+      imports = [ wlib.wrapperModules.nh ];
+      flake = inputs.self.outPath;
     };
-
-  den.schema.flake-system.includes = [ den.aspects.nh ];
+  };
 }
