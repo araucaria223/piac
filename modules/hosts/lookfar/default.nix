@@ -20,6 +20,7 @@
       den.aspects.bluetooth
       den.aspects.fingerprint
       den.aspects.foot
+      den.aspects.nh
     ];
 
     nixos = { pkgs, ... }: {
@@ -32,22 +33,15 @@
       ];
 
       virtualisation.vmVariantWithDisko = {
-        #      boot.loader.efi.canTouchEfiVariables = false;
         hardware.graphics.enable = true;
         virtualisation = {
-
           graphics = true;
           qemu.options = [
             "-device virtio-vga-gl"
-            "-display gtk,gl=on" # or sdl,gl=on — GL needs a GL-capable display backend
+            "-display gtk,gl=on"
           ];
 
           fileSystems."/persist".neededForBoot = true;
-          #    fileSystems."/boot" = lib.mkForce {
-          #      device = "/dev/disk/by-partlabel/disk-main-ESP";
-          #      fsType = "vfat";
-          #    };
-
         };
       };
 
