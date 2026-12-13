@@ -26,13 +26,9 @@
     nixos = { pkgs, ... }: {
       boot.loader.systemd-boot.enable = true;
 
-      nix.settings.experimental-features = [
-        "nix-command"
-        "flakes"
-      ];
-
       virtualisation.vmVariantWithDisko = {
         hardware.graphics.enable = true;
+
         virtualisation = {
           graphics = true;
           qemu.options = [
