@@ -18,27 +18,38 @@
       {
         name,
         wrapperModule,
+        provides ? { },
         includes ? [ ],
       }:
       {
+
         inherit includes;
+        integrations = provides;
 
-        nixos = { host, config, ... }: {
-          imports = [
-            (inputs.wrappers.lib.getInstallModule {
-              inherit name;
-              value = [
-                ({ lib, ... }: {
-                  options.theme = lib.mkOption {
-                    default = den.batteries.theme host.settings.theme.slug;
-                  };
-                })
+        nixos =
+          {
+            host,
+            config,
+            integrations,
+            ...
+          }:
+          {
+            imports = [
+              (inputs.wrappers.lib.getInstallModule {
+                inherit name;
+                value = [
+                  ({ lib, ... }: {
+                    options.theme = lib.mkOption {
+                      default = den.batteries.theme host.settings.theme.slug;
+                    };
+                  })
 
-                wrapperModule
-              ];
-            })
-          ];
-        };
+                  wrapperModule
+                ]
+                ++ map (e: e.${name} or { }) integrations;
+              })
+            ];
+          };
 
         provides.to-users = { host, user }: {
           user = { config, pkgs, ... }: {
