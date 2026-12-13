@@ -7,6 +7,23 @@
 {
   den.aspects.foot = den.batteries.wrap {
     name = "foot";
+
+    provides.niri = { config, ... }: {
+      settings = {
+        spawn-at-startup = lib.singleton [
+          "foot"
+          "--server"
+        ];
+        binds."Mod+Return" = _: {
+          content.spawn = [ "footclient" ];
+          props = {
+            hotkey-overlay-title = "Foot terminal";
+            repeat = false;
+          };
+        };
+      };
+    };
+
     wrapperModule =
       {
         pkgs,

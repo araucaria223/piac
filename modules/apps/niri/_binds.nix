@@ -64,10 +64,6 @@
         ];
       };
 
-      "Mod+Return" = norepeat "Terminal" {
-        spawn = [ "footclient" ];
-      };
-
       "Mod+Shift+L" = norepeat "Lock screen" {
         spawn = ipc [
           "session"
