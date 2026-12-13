@@ -22,6 +22,8 @@
       })
     ];
 
+    provides.niri = import ./_niri-integration.nix;
+
     wrapperModule = { wlib, ... }: {
       imports = [
         wlib.wrapperModules.noctalia

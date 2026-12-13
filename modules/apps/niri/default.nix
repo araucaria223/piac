@@ -39,10 +39,6 @@
 
           xwayland-satellite.path = lib.getExe pkgs.xwayland-satellite;
 
-          spawn-at-startup = [
-            "noctalia"
-          ];
-
           hotkey-overlay.skip-at-startup = _: { };
 
           debug.honor-xdg-activation-with-invalid-serial = _: { };
