@@ -4,7 +4,6 @@
 
     includes = [
       den.aspects.noctalia
-      den.aspects.foot
 
       ({ host }: {
         nixos = { config, ... }: {

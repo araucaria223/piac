@@ -19,6 +19,7 @@
       den.aspects.wireless
       den.aspects.bluetooth
       den.aspects.fingerprint
+      den.aspects.foot
     ];
 
     nixos = { pkgs, ... }: {
