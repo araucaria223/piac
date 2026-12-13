@@ -1,12 +1,12 @@
 { den, ... }: {
-  den.aspects.araucaria = {
+  den.aspects.araucaria = { user }: {
     includes = [
       den.batteries.host-aspects
       den.batteries.primary-user
     ];
 
-    user = {
-      password = "password";
+    provides.to-hosts.nixos.virtualisation.vmVariantWithDisko = {
+      users.users.${user.userName}.password = "password";
     };
   };
 }
