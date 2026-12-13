@@ -8,14 +8,16 @@
   den.aspects.foot = den.batteries.wrap {
     name = "foot";
 
-    provides.niri = { config, ... }: {
-      settings = {
+    provides = { config, ... }: {
+      niri.settings = {
         spawn-at-startup = lib.singleton [
-          "foot"
+          (lib.getExe config.wrappers.foot.wrapper)
           "--server"
         ];
         binds."Mod+Return" = _: {
-          content.spawn = [ "footclient" ];
+          content.spawn = [
+            (lib.getExe' config.wrappers.foot.wrapper "footclient")
+          ];
           props = {
             hotkey-overlay-title = "Foot terminal";
             repeat = false;
