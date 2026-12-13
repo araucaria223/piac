@@ -21,7 +21,7 @@
           in
           "${customFontconfig}";
 
-        settings = with config.theme; {
+        settings = with config.theme.palette; {
           scrollback_lines = 10000;
           enable_audio_bell = false;
           disable_ligatures = "never";
@@ -31,34 +31,34 @@
 
           font_family = "JetBrainsMono Nerd Font";
 
-          background = palette.base00;
-          foreground = palette.base07;
+          background = base00;
+          foreground = base07;
 
-          cursor = palette.base07;
+          cursor = base07;
 
-          selection_foreground = palette.base02;
-          selection_background = palette.base01;
+          selection_foreground = base02;
+          selection_background = base01;
 
-          active_tab_foreground = palette.base0B;
-          active_tab_background = palette.base03;
-          inactive_tab_background = palette.base01;
+          active_tab_foreground = base0B;
+          active_tab_background = base03;
+          inactive_tab_background = base01;
 
-          color0 = palette.base00;
-          color8 = palette.base02;
-          color1 = palette.base08;
-          color9 = palette.base08;
-          color2 = palette.base0B;
-          color10 = palette.base0B;
-          color3 = palette.base0A;
-          color11 = palette.base0A;
-          color4 = palette.base0D;
-          color12 = palette.base0D;
-          color5 = palette.base0E;
-          color13 = palette.base0E;
-          color6 = palette.base0C;
-          color14 = palette.base0C;
-          color7 = palette.base03;
-          color15 = palette.base03;
+          color0 = base00;
+          color8 = base02;
+          color1 = base08;
+          color9 = base08;
+          color2 = base0B;
+          color10 = base0B;
+          color3 = base0A;
+          color11 = base0A;
+          color4 = base0D;
+          color12 = base0D;
+          color5 = base0E;
+          color13 = base0E;
+          color6 = base0C;
+          color14 = base0C;
+          color7 = base03;
+          color15 = base03;
         };
       };
   };
