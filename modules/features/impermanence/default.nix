@@ -5,8 +5,6 @@
   ...
 }:
 {
-  den.quirks.persist.description = "Paths kept on the persistent subvolume";
-
   den.aspects.impermanence = {
     includes = [
       den.aspects.impermanence.collect
