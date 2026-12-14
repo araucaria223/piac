@@ -27,7 +27,7 @@
 
       hardware.facter = {
         enable = true;
-        report = ./facter.json;
+        reportPath = ./facter.json;
       };
 
       virtualisation.vmVariantWithDisko = {
