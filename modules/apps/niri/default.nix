@@ -3,8 +3,6 @@
     name = "niri";
 
     includes = [
-      den.aspects.noctalia
-
       ({ host }: {
         nixos = { config, ... }: {
           programs.niri = {

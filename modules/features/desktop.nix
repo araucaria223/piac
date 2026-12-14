@@ -10,6 +10,7 @@
       den.aspects.fish
 
       den.aspects.niri
+      den.aspects.noctalia
       den.aspects.psst
 
       den.aspects.stremio
