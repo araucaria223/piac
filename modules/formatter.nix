@@ -23,6 +23,7 @@
     pre-commit-check = inputs.git-hooks.lib.${system}.run {
       src = inputs.self;
       hooks.nixfmt.enable = true;
+      hooks.nil.enable = true;
     };
   });
 
