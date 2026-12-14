@@ -8,7 +8,6 @@
         };
 
         environment = {
-          XDG_DATA_DIRS = [ "${pkgs.phinger-cursors}/share" ];
           XCURSOR_PATH = [ "${pkgs.phinger-cursors}/share/icons" ];
         };
       };
