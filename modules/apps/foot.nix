@@ -36,14 +36,6 @@
       {
         imports = [ wlib.wrapperModules.foot ];
 
-        env."FONTCONFIG_FILE" =
-          let
-            customFontconfig = pkgs.makeFontsConf {
-              fontDirectories = [ "${pkgs.nerd-fonts.jetbrains-mono}" ];
-            };
-          in
-          "${customFontconfig}";
-
         settings = {
           main = {
             initial-color-theme = "dark";

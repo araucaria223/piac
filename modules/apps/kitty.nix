@@ -13,14 +13,6 @@
       {
         imports = [ wlib.wrapperModules.kitty ];
 
-        env."FONTCONFIG_FILE" =
-          let
-            customFontconfig = pkgs.makeFontsConf {
-              fontDirectories = [ "${pkgs.nerd-fonts.jetbrains-mono}" ];
-            };
-          in
-          "${customFontconfig}";
-
         settings = with config.theme.palette; {
           scrollback_lines = 10000;
           enable_audio_bell = false;
@@ -28,8 +20,6 @@
 
           window_padding_width = 10;
           confirm_os_window_close = 0;
-
-          font_family = "JetBrainsMono Nerd Font";
 
           background = base00;
           foreground = base07;

@@ -2,6 +2,7 @@
   den.aspects.desktop = {
     includes = [
       den.aspects.cursors.phinger
+      den.aspects.fonts.jetbrains-mono
 
       den.aspects.obsidian
       den.aspects.kitty
