@@ -22,8 +22,11 @@
   config.flake.checks = lib.genAttrs den.systems (system: {
     pre-commit-check = inputs.git-hooks.lib.${system}.run {
       src = inputs.self;
-      hooks.nixfmt.enable = true;
-      hooks.nil.enable = true;
+      hooks = {
+        nixfmt.enable = true;
+        nil.enable = true;
+        check-toml.enable = true;
+      };
     };
   });
 
