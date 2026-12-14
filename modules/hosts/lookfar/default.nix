@@ -25,6 +25,11 @@
     nixos = {
       boot.loader.systemd-boot.enable = true;
 
+      hardware.facter = {
+        enable = true;
+        report = ./facter.json;
+      };
+
       virtualisation.vmVariantWithDisko = {
         hardware.graphics.enable = true;
 
