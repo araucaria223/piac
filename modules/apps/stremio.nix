@@ -1,5 +1,5 @@
 { den, ... }: {
-  den.aspects.stremio.includes = [
+  den.aspects.media.stremio.includes = [
     (den.batteries.unfree [
       "stremio-server"
       "stremio-service"

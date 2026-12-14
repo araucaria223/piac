@@ -5,7 +5,7 @@
     settings = {
       impermanence.btrfs-luks.device = "/dev/vda";
       impermanence.wipeRootOnBoot = true;
-      theme.slug = "nord";
+      theme.slug = "everforest";
     };
   };
 
@@ -19,7 +19,6 @@
       wireless
       bluetooth
       fingerprint
-      foot
       nh
     ];
 

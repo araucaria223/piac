@@ -1,19 +1,20 @@
 { den, ... }: {
   den.aspects.desktop = {
-    includes = [
-      den.aspects.cursors.phinger
-      den.aspects.fonts.jetbrains-mono
+    includes = with den.aspects; [
+      desktop.niri
+      desktop.noctalia
 
-      den.aspects.obsidian
-      den.aspects.kitty
+      cursors.phinger
+      fonts.jetbrains-mono
 
-      den.aspects.fish
+      shells.fish
+      terminals.foot
+      terminals.kitty
 
-      den.aspects.niri
-      den.aspects.noctalia
-      den.aspects.psst
+      services.psst
 
-      den.aspects.stremio
+      editors.obsidian
+      media.stremio
     ];
 
     user = { pkgs, ... }: {

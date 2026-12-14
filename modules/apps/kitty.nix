@@ -1,5 +1,5 @@
 { den, ... }: {
-  den.aspects.kitty = den.batteries.wrap {
+  den.aspects.terminals.kitty = den.batteries.wrap {
     name = "kitty";
 
     wrapperModule =

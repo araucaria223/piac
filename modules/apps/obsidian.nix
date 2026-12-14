@@ -1,5 +1,5 @@
 { den, inputs, ... }: {
-  den.aspects.obsidian = den.batteries.wrap {
+  den.aspects.editors.obsidian = den.batteries.wrap {
     name = "obsidian";
     includes = [
       (den.batteries.unfree [ "obsidian" ])

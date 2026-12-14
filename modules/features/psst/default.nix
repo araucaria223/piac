@@ -1,5 +1,5 @@
 { den, lib, ... }: {
-  den.aspects.psst = den.batteries.wrap {
+  den.aspects.services.psst = den.batteries.wrap {
     name = "psst";
 
     provides = { config, ... }: {

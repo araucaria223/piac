@@ -5,7 +5,7 @@
   ...
 }:
 {
-  den.aspects.foot = den.batteries.wrap {
+  den.aspects.terminals.foot = den.batteries.wrap {
     name = "foot";
 
     provides = { config, ... }: {

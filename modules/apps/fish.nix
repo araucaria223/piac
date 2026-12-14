@@ -1,5 +1,5 @@
 { den, lib, ... }: {
-  den.aspects.fish = den.batteries.wrap {
+  den.aspects.shells.fish = den.batteries.wrap {
     name = "fish";
 
     provides =

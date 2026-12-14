@@ -1,5 +1,5 @@
 { inputs, den, ... }: {
-  den.aspects.niri = den.batteries.wrap {
+  den.aspects.desktop.niri = den.batteries.wrap {
     name = "niri";
 
     includes = [
