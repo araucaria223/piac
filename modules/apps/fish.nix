@@ -1,22 +1,16 @@
-{ den, ... }: {
+{ den, lib, ... }: {
   den.aspects.fish = den.batteries.wrap {
     name = "fish";
 
-    includes = [
-      ({ host, user }: {
-        nixos = { config, ... }: {
-          programs.fish = {
-            enable = true;
-            package = config.wrappers.fish.wrapper;
-          };
-        };
-
-        user = { config, pkgs, ... }: {
-          shell = config.wrappers.fish.wrapper;
-          packages = [ pkgs.nix-output-monitor ];
-        };
-      })
-    ];
+    provides =
+      { config, ... }:
+      let
+        fish = lib.getExe config.wrappers.fish.wrapper;
+      in
+      {
+        foot.settings.main.shell = fish;
+        kitty.settings.shell = fish;
+      };
 
     wrapperModule =
       {
@@ -33,6 +27,8 @@
           pure
           async-prompt
         ];
+
+        runtimePkgs = [ pkgs.nix-output-monitor ];
 
         shellAliases = {
           ls = "${lib.getExe pkgs.eza} --icons --follow-symlinks";
