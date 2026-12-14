@@ -24,7 +24,7 @@
       ];
     };
 
-    nixos = { pkgs, ... }: {
+    nixos = {
       programs.firefox.enable = true;
 
       environment.sessionVariables = {

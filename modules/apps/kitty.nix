@@ -4,10 +4,8 @@
 
     wrapperModule =
       {
-        pkgs,
         wlib,
         config,
-        lib,
         ...
       }:
       {

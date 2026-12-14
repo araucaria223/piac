@@ -1,5 +1,4 @@
 {
-  inputs,
   den,
   lib,
   ...
@@ -28,7 +27,6 @@
 
     wrapperModule =
       {
-        pkgs,
         wlib,
         config,
         ...

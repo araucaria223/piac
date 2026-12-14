@@ -1,4 +1,4 @@
-{ den, lib, ... }: {
+{ den, ... }: {
   den.hosts.x86_64-linux.lookfar = {
     users.araucaria = { };
 
@@ -22,7 +22,7 @@
       nh
     ];
 
-    nixos = { pkgs, ... }: {
+    nixos = {
       boot.loader.systemd-boot.enable = true;
 
       virtualisation.vmVariantWithDisko = {

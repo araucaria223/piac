@@ -1,4 +1,4 @@
-{ inputs, den, ... }: {
+{ den, ... }: {
   den.aspects.desktop.noctalia = den.batteries.wrap {
     name = "noctalia";
     includes = [
