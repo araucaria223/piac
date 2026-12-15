@@ -20,7 +20,7 @@ in
       "batteries"
     ];
     default = mkTheme defaultSlug;
-    __functor = _self: slug: mkTheme slug;
+    __functor = _self: mkTheme;
   };
 
   den.aspects.theme.settings.slug = lib.mkOption {

@@ -31,7 +31,7 @@
         themeDir = "${placeholder config.outputName}";
         env = {
           XDG_CONFIG_HOME = lib.mkIf (config.colors != { }) themeDir;
-          PSST_ALLOW_ANY_CALLER = lib.mkIf (config.allowAny) "1";
+          PSST_ALLOW_ANY_CALLER = lib.mkIf config.allowAny "1";
         };
       in
       {
