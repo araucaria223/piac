@@ -1,4 +1,4 @@
-{ den, ... }: {
+{ den, lib, ... }: {
   den.hosts.x86_64-linux.lookfar = {
     users.araucaria = { };
 
@@ -32,6 +32,7 @@
 
       virtualisation.vmVariantWithDisko = {
         hardware.graphics.enable = true;
+        hardware.facter.enable = lib.mkForce false;
 
         virtualisation = {
           graphics = true;
