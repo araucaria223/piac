@@ -4,6 +4,7 @@ nixcom = "github:nix-community/{path}"
 
 [all_follow]
 nixpkgs = ["nixpkgs-lib", "nixpkgs"]
+import-tree = "import-tree"
 
 [omit_inputs]
 names = ["flake-compat", "tack:cachix", "home-manager"]
@@ -28,6 +29,7 @@ url = "denful:den-diagram"
 
 [inputs.flake-parts]
 url = "github:hercules-ci/flake-parts"
+patches = ["https://github.com/hercules-ci/flake-parts/pull/357"]
 
 [inputs.impermanence]
 url = "nixcom:impermanence"
@@ -43,6 +45,9 @@ url = "github:notashelf/basix"
 
 [inputs.git-hooks]
 url = "github:cachix/git-hooks.nix"
+
+[inputs.treefmt]
+url = "github:numtide/treefmt-nix"
 
 [tack]
 recomposable = true

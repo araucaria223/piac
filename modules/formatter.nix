@@ -5,31 +5,23 @@
   ...
 }:
 {
-  config.flake.formatter = lib.genAttrs den.systems (
-    system: inputs.self.checks.${system}.pre-commit-check.formatter
-  );
+  imports = [ inputs.treefmt.flakeModule ];
 
-  config.flake.checks = lib.genAttrs den.systems (system: {
-    pre-commit-check = inputs.git-hooks.lib.${system}.run {
-      src = inputs.self;
-      hooks = {
-        nixfmt.enable = true;
-        nil.enable = true;
-        check-toml.enable = true;
-      };
+  perSystem.treefmt = {
+    flakeCheck = false;
+
+    programs = {
+      nixfmt.enable = true;
+      statix.enable = true;
+      shfmt.enable = true;
+
+      prettier.enable = true;
     };
-  });
 
-  config.flake.devShells = lib.genAttrs den.systems (system: {
-    default =
-      let
-        pkgs = inputs.nixpkgs.legacyPackages.${system};
-        inherit (inputs.self.checks.${system}.pre-commit-check) shellHook enabledPackages;
-      in
-      pkgs.mkShell {
-        inherit shellHook;
-        buildInputs = enabledPackages;
-      };
-  });
-
+    settings.global.excludes = [
+      "flake.lock"
+      ".tack/**"
+      "*/facter.json"
+    ];
+  };
 }

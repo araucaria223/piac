@@ -10,6 +10,7 @@
     "impermanence": "github:nix-community/impermanence",
     "import-tree": "github:denful/import-tree",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz",
+    "treefmt": "github:numtide/treefmt-nix",
     "wrappers": "github:nix-community/nix-wrapper-modules"
   },
   "basix": {
@@ -55,7 +56,22 @@
     "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
     "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
     "lastModified": 1796169493,
-    "public": true
+    "public": true,
+    "patched": {
+      "path": "/nix/store/bf3li3kz3dad7hzchp1jryv9n2kz7ggm-source",
+      "narHash": "sha256-CRYsDOLy4fTEvfZ9d7uSceGL61QmuGzhZjQ/UveBrL8=",
+      "lastModified": 1796169493,
+      "patches": [
+        {
+          "source": "https://github.com/hercules-ci/flake-parts/pull/357",
+          "url": "https://github.com/hercules-ci/flake-parts/pull/357",
+          "file": "patches/flake-parts/pr-357.patch",
+          "sha256": "c4b64f59f41ac4dfc9d2a2350a0b2330819ee3a8b5105670108ec1d328ba986f",
+          "head": "123840d2e75d0ad6012365b145ec9cf507622f6a"
+        }
+      ],
+      "diff": "58abeda79c252b1cef78295208730a3c39b051265b8bcd8fed8d549b2297bb77"
+    }
   },
   "gen": {
     "type": "github",
@@ -99,6 +115,15 @@
     "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
     "narHash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4=",
     "lastModified": 1796087880
+  },
+  "treefmt": {
+    "type": "github",
+    "owner": "numtide",
+    "repo": "treefmt-nix",
+    "rev": "a6b1779a5e91ce6f4533c1dba3317c5f2d71510a",
+    "narHash": "sha256-2Q/NnIZQfZPvRPTXRUA0+3CCPJ8MvgqtYmSM3Q+wz0s=",
+    "lastModified": 1796678579,
+    "public": true
   },
   "wrappers": {
     "type": "github",
