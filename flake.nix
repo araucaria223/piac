@@ -1,5 +1,5 @@
 {
-  description = "Infra flake";
+  description = "Araucaria223's personal infrastructure";
 
   outputs =
     { self, ... }@args:
