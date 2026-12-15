@@ -20,6 +20,7 @@
       bluetooth
       fingerprint
       nh
+      direnv
     ];
 
     nixos = {

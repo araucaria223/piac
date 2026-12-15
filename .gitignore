@@ -4,3 +4,4 @@ result*
 /.pre-commit-config.yaml
 *.qcow2
 *-efi-vars.fd
+.direnv
