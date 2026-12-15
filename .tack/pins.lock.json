@@ -4,6 +4,7 @@
     "den": "github:denful/den",
     "den-diagram": "github:denful/den-diagram",
     "disko": "github:nix-community/disko",
+    "flake-parts": "github:hercules-ci/flake-parts",
     "gen": "github:sini/gen/857e01c2b5830673dc13fdc07a3f77fb5cf62343",
     "git-hooks": "github:cachix/git-hooks.nix",
     "impermanence": "github:nix-community/impermanence",
@@ -45,6 +46,15 @@
     "rev": "b4b178f363e2e301a6137d734414b1c0182690aa",
     "narHash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ=",
     "lastModified": 1796026689,
+    "public": true
+  },
+  "flake-parts": {
+    "type": "github",
+    "owner": "hercules-ci",
+    "repo": "flake-parts",
+    "rev": "63bf28d1422cb81de4e64a29cb4c7b92ca5d97fc",
+    "narHash": "sha256-Ljl9I/IJyDOIfWQtXod8f81JnDgc4HoveQrobekrtX4=",
+    "lastModified": 1796169493,
     "public": true
   },
   "gen": {

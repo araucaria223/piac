@@ -5,11 +5,7 @@
   ...
 }:
 {
-  imports = with inputs.den; [
-    flakeModule
-    flakeOutputs.apps
-    flakeOutputs.packages
-  ];
+  imports = [ inputs.den.flakeModule ];
 
   den.reservedKeys = [ "settings" ];
 

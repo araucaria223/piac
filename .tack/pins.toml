@@ -26,6 +26,9 @@ url = "denful:import-tree"
 [inputs.den-diagram]
 url = "denful:den-diagram"
 
+[inputs.flake-parts]
+url = "github:hercules-ci/flake-parts"
+
 [inputs.impermanence]
 url = "nixcom:impermanence"
 
