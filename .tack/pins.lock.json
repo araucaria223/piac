@@ -7,6 +7,7 @@
     "flake-parts": "github:hercules-ci/flake-parts",
     "gen": "github:sini/gen/857e01c2b5830673dc13fdc07a3f77fb5cf62343",
     "git-hooks": "github:cachix/git-hooks.nix",
+    "github-actions": "github:synapdeck/github-actions-nix",
     "impermanence": "github:nix-community/impermanence",
     "import-tree": "github:denful/import-tree",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz",
@@ -89,6 +90,15 @@
     "rev": "26f3f17f0d64137a569aa30ad953a59ab6662be2",
     "narHash": "sha256-ddfB/7u6gJk6VjxNOZit/MZssPhnFzC8BI5lfp6TuIk=",
     "lastModified": 1795742716,
+    "public": true
+  },
+  "github-actions": {
+    "type": "github",
+    "owner": "synapdeck",
+    "repo": "github-actions-nix",
+    "rev": "30ec709c50eeb4e61b6f3c6aaf913b51510cbff0",
+    "narHash": "sha256-bn8al0I1oK4CIsMsLS1IGf4r854NqvbLfVGSYLjWnD0=",
+    "lastModified": 1793058410,
     "public": true
   },
   "impermanence": {
