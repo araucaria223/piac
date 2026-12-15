@@ -5,7 +5,7 @@
     "den-diagram": "github:denful/den-diagram",
     "disko": "github:nix-community/disko",
     "flake-parts": "github:hercules-ci/flake-parts",
-    "gen": "github:sini/gen/857e01c2b5830673dc13fdc07a3f77fb5cf62343",
+    "gen": "github:sini/gen",
     "git-hooks": "github:cachix/git-hooks.nix",
     "github-actions": "github:synapdeck/github-actions-nix",
     "impermanence": "github:nix-community/impermanence",
@@ -27,9 +27,9 @@
     "type": "github",
     "owner": "denful",
     "repo": "den",
-    "rev": "59e362e90b18d1d02540e3f6574186d7322cc2c7",
-    "narHash": "sha256-kYWwAI3cXqaExtWsP8Enso9i5Gm+BsUSKfUxjso2YVM=",
-    "lastModified": 1796505179,
+    "rev": "712c5ceefd29954a5068817c64b5ccf2c655f041",
+    "narHash": "sha256-pvkilTi/Rr8+t0QvE3GQNEQZ+p2yPoXeYan3P5R7FQY=",
+    "lastModified": 1797321931,
     "public": true
   },
   "den-diagram": {
@@ -45,9 +45,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "disko",
-    "rev": "b4b178f363e2e301a6137d734414b1c0182690aa",
-    "narHash": "sha256-D95UsazXHYGv3cCKoiKAdkWttY+IewbtrCy1IB/b7rQ=",
-    "lastModified": 1796026689,
+    "rev": "6a4d8dfe4ae5803b9a16c7312cd37376afe2cdcb",
+    "narHash": "sha256-JmALrym7jFLg1smW4prFfy1QQRjbe61HKHvqlVOuNlk=",
+    "lastModified": 1797255597,
     "public": true
   },
   "flake-parts": {
@@ -78,18 +78,18 @@
     "type": "github",
     "owner": "sini",
     "repo": "gen",
-    "rev": "857e01c2b5830673dc13fdc07a3f77fb5cf62343",
-    "narHash": "sha256-YGUxlPIp0OoHVakGjntY6fKqRPF6pvQYR3+9Mq3ARU8=",
-    "lastModified": 1795509907,
+    "rev": "8606cba3eb183c1417fef98de671c4de5e720748",
+    "narHash": "sha256-rbzsuutdk0w6tmUY+T1EdGn2hWb3kyUxJnCo24MvFUA=",
+    "lastModified": 1797298793,
     "public": true
   },
   "git-hooks": {
     "type": "github",
     "owner": "cachix",
     "repo": "git-hooks.nix",
-    "rev": "26f3f17f0d64137a569aa30ad953a59ab6662be2",
-    "narHash": "sha256-ddfB/7u6gJk6VjxNOZit/MZssPhnFzC8BI5lfp6TuIk=",
-    "lastModified": 1795742716,
+    "rev": "98ad280009bf252197b1ea9f47830b1792c48659",
+    "narHash": "sha256-qcyNjaO/v0malsq7dh6Q8xyRVg1Q5GuRKPokD8iQVCM=",
+    "lastModified": 1796777749,
     "public": true
   },
   "github-actions": {
@@ -121,10 +121,10 @@
   },
   "nixpkgs": {
     "type": "tarball",
-    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.xz?lastModified=1796087880&rev=c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-    "rev": "c555305170f8bdcc9d420912c04cdf3d6d61d08c",
-    "narHash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4=",
-    "lastModified": 1796087880
+    "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1142255.39b5f66b5e5b/nixexprs.tar.xz?lastModified=1797189117&rev=39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
+    "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
+    "narHash": "sha256-zsKOzohNknKI3FfrbWAdSFvq2di/VyGUHtca4IMzQO8=",
+    "lastModified": 1797189117
   },
   "treefmt": {
     "type": "github",
@@ -139,9 +139,9 @@
     "type": "github",
     "owner": "nix-community",
     "repo": "nix-wrapper-modules",
-    "rev": "acb68df0aab906f1200454e76e7ee0d2447d071a",
-    "narHash": "sha256-rRhyS2CChFzN92stuexJ88aUs2oYT/7KVMqiwCQHZqM=",
-    "lastModified": 1796515603,
+    "rev": "fc3e6579bb446e6bbdc8f0f11aea149e350fe8f6",
+    "narHash": "sha256-jWY3qgeVmPD37M263jTyQ5uQy+YU4+sWy8lB3MHtqfI=",
+    "lastModified": 1797338853,
     "public": true
   }
 }

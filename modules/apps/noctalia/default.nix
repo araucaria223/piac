@@ -1,4 +1,4 @@
-{ den, ... }: {
+{ den, lib, ... }: {
   den.aspects.desktop.noctalia = den.batteries.wrap {
     name = "noctalia";
     includes = [
@@ -22,7 +22,7 @@
       })
     ];
 
-    provides = { config, lib, ... }: {
+    provides = { config, ... }: {
       niri = import ./_niri-integration.nix { inherit config lib; };
     };
 

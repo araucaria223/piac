@@ -19,7 +19,6 @@ url = "denful:den"
 
 [inputs.gen]
 url = "github:sini/gen"
-frozen = "857e01c2b5830673dc13fdc07a3f77fb5cf62343"
 
 [inputs.import-tree]
 url = "denful:import-tree"
