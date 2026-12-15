@@ -28,7 +28,6 @@ url = "denful:den-diagram"
 
 [inputs.flake-parts]
 url = "github:hercules-ci/flake-parts"
-patches = ["https://github.com/hercules-ci/flake-parts/pull/357"]
 
 [inputs.impermanence]
 url = "nixcom:impermanence"
