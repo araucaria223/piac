@@ -16,7 +16,7 @@
       )
       // {
         workflows-fresh = pkgs.runCommand "workflows-fresh" { } ''
-          diff -r ${config.githubActions.workflowsDir} ${./.github/workflows}
+          diff -r ${config.githubActions.workflowsDir} ${../.github/workflows}
           touch $out
         '';
       };
@@ -41,6 +41,7 @@
 
     apps.generate-workflows = {
       type = "app";
+      meta.description = "Generate and replace the github workflow files in .github/workflows";
       program = pkgs.writeShellApplication {
         name = "generate-workflows";
         text = ''
