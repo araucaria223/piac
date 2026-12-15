@@ -21,7 +21,7 @@
           nixos-facter
         ];
 
-        user.users.nixos.shell = config.wrappers.fish.wrapper;
+        users.users.nixos.shell = config.wrappers.fish.wrapper;
       };
   };
 }
