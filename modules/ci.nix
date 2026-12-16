@@ -16,7 +16,7 @@
       )
       // {
         workflows-fresh = pkgs.runCommand "workflows-fresh" { } ''
-          diff -r ${config.githubActions.workflowsDir} ${../.github/workflows}
+          diff -r ${config.githubActions.workflowsDir} ${self + "/.github/workflows"}
           touch $out
         '';
       };
