@@ -38,11 +38,11 @@
               (inputs.wrappers.lib.getInstallModule {
                 inherit name;
                 value = [
-                  ({ lib, ... }: {
+                  {
                     options.theme = lib.mkOption {
                       default = den.batteries.theme host.settings.theme.slug;
                     };
-                  })
+                  }
 
                   wrapperModule
                 ]
