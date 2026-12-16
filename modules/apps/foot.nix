@@ -8,18 +8,16 @@
     name = "foot";
 
     provides = { config, ... }: {
-      niri.settings = {
-        spawn-at-startup = lib.singleton [
-          (lib.getExe config.wrappers.foot.wrapper)
-          "--server"
-        ];
-        binds."Mod+Return" = _: {
-          content.spawn = [
-            (lib.getExe' config.wrappers.foot.wrapper "footclient")
+      niri = { helpers, ... }: {
+        settings = {
+          spawn-at-startup = lib.singleton [
+            (lib.getExe config.wrappers.foot.wrapper)
+            "--server"
           ];
-          props = {
-            hotkey-overlay-title = "Foot terminal";
-            repeat = false;
+          binds."Mod+Return" = helpers.norepeat "Open foot terminal" {
+            spawn = [
+              (lib.getExe' config.wrappers.foot.wrapper "footclient")
+            ];
           };
         };
       };

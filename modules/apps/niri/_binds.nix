@@ -2,44 +2,54 @@
   config,
   pkgs,
   lib,
+  helpers,
   ...
 }:
 {
+  _module.args.helpers = rec {
+    bind = title: content: _: {
+      inherit content;
+      props.hotkey-overlay-title = title;
+    };
+
+    norepeat = title: content: _: {
+      inherit content;
+      props = {
+        hotkey-overlay-title = title;
+        repeat = false;
+      };
+    };
+
+    locked = title: content: _: {
+      inherit content;
+      props = {
+        hotkey-overlay-title = title;
+        allow-when-locked = true;
+      };
+    };
+
+    window =
+      action: direction:
+      let
+        obj =
+          if
+            builtins.elem direction [
+              "up"
+              "down"
+            ]
+          then
+            "window"
+          else
+            "column";
+      in
+      norepeat "${lib.toSentenceCase action} ${obj} ${direction}" (
+        lib.mapAttrs' (_n: v: lib.nameValuePair "${action}-${obj}-${direction}" v) {
+          _ = _: { };
+        }
+      );
+  };
   settings.binds =
-    let
-      bind = title: content: _: {
-        inherit content;
-        props.hotkey-overlay-title = title;
-      };
-
-      norepeat = title: content: _: {
-        inherit content;
-        props = {
-          hotkey-overlay-title = title;
-          repeat = false;
-        };
-      };
-
-      window =
-        action: direction:
-        let
-          obj =
-            if
-              builtins.elem direction [
-                "up"
-                "down"
-              ]
-            then
-              "window"
-            else
-              "column";
-        in
-        norepeat "${lib.toSentenceCase action} ${obj} ${direction}" (
-          lib.mapAttrs' (_n: v: lib.nameValuePair "${action}-${obj}-${direction}" v) {
-            _ = _: { };
-          }
-        );
-    in
+    with helpers;
     {
       "Mod+Q" = norepeat "Close window" {
         close-window = _: { };
