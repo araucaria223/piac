@@ -100,8 +100,8 @@
                          | grep -E '^${snapshotPrefix}[0-9]' \
                          | head -n -${toString settings.keepSnapshots} \
                          | while read -r snap; do
-                             btrfs property set -ts "/run/${rootDir}/$snap" ro false  
-                             btrfs subvolume delete "/run/${rootDir}/$snap" || true
+                             btrfs property set -ts "${rootDir}/$snap" ro false  
+                             btrfs subvolume delete "${rootDir}/$snap" || true
                            done || true
                          
                          umount ${rootDir}

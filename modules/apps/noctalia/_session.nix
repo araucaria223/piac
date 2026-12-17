@@ -8,7 +8,7 @@
         behavior_order = [
           "lock"
           "screen-off"
-          "Lock & Suspend then hibernate"
+          "Lock & Suspend, Then Hibernate"
         ];
         pre_action_fade_seconds = 20;
 
