@@ -5,8 +5,6 @@
   ...
 }:
 {
-  den.quirks.whichkey.description = "wlr-which-key menu entries";
-
   den.aspects.desktop.wlr-which-key =
     let
       wrapperModule = { wlib, config, ... }: {
