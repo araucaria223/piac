@@ -3,6 +3,7 @@
     includes = with den.aspects; [
       desktop.niri
       desktop.noctalia
+      desktop.wlr-which-key
 
       cursors.phinger
       fonts.jetbrains-mono
