@@ -57,7 +57,7 @@
                 wrapperModule
               ];
             }
-          ) (lib.concatMap builtins.attrNames whichkey |> lib.unique);
+          ) (lib.unique (lib.concatMap builtins.attrNames whichkey));
         };
     };
 }
