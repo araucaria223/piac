@@ -1,4 +1,10 @@
-{ den, inputs, ... }: {
+{
+  den,
+  inputs,
+  lib,
+  ...
+}:
+{
   den.aspects.editors.obsidian = den.batteries.wrap {
     name = "obsidian";
     includes = [
@@ -8,6 +14,16 @@
         persist.home.directories = [ ".config/obsidian" ];
       })
     ];
+
+    integrations = { config, ... }: {
+      wlr-which-key.notes = [
+        {
+          key = "o";
+          desc = "Obsidian";
+          cmd = lib.getExe config.wrappers.obsidian.wrapper;
+        }
+      ];
+    };
 
     wrapperModule = { wlib, pkgs, ... }: {
       imports = [ wlib.modules.default ];
