@@ -33,13 +33,40 @@
       };
     in
     {
+
+      integrations =
+        { config, ... }:
+        let
+          menuWrappers = lib.filterAttrs (n: _: lib.hasPrefix "wlr-which-key-" n) config.wrappers;
+        in
+        {
+          niri = { helpers, ... }: {
+            settings.binds = lib.mapAttrs' (
+              attrName: wrapper:
+              let
+                menuName = lib.removePrefix "wlr-which-key-" attrName;
+                key = "Mod+Shift+${builtins.substring 0 1 menuName}";
+              in
+              lib.nameValuePair key (
+                helpers.norepeat "Launch ${menuName} which-key menu" {
+                  spawn = [ (lib.getExe wrapper.wrapper) ];
+                }
+              )
+            ) menuWrappers;
+          };
+        };
+
       nixos =
         {
           host,
           config,
-          whichkey,
+          integrations,
           ...
         }:
+        let
+          menuFragments = lib.concatMap (e: [ (e.wlr-which-key or { }) ]) integrations;
+          menus = lib.zipAttrsWith (_: lib.concatLists) menuFragments;
+        in
         {
           imports = map (
             menuName:
@@ -47,7 +74,7 @@
               name = "wlr-which-key-${menuName}";
               value = [
                 {
-                  config.settings.menu = lib.concatMap (e: e.${menuName} or [ ]) whichkey;
+                  config.settings.menu = menus.${menuName};
 
                   options.theme = lib.mkOption {
                     default = den.batteries.theme host.settings.theme.slug;
@@ -57,7 +84,7 @@
                 wrapperModule
               ];
             }
-          ) (lib.unique (lib.concatMap builtins.attrNames whichkey));
+          ) (lib.attrNames menus);
         };
     };
 }
