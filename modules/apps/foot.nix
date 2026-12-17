@@ -7,7 +7,7 @@
   den.aspects.terminals.foot = den.batteries.wrap {
     name = "foot";
 
-    provides = { config, ... }: {
+    integrations = { config, ... }: {
       niri = { helpers, ... }: {
         settings = {
           spawn-at-startup = lib.singleton [

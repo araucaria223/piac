@@ -2,7 +2,7 @@
   den.aspects.shells.fish = den.batteries.wrap {
     name = "fish";
 
-    provides =
+    integrations =
       { config, ... }:
       let
         fish = lib.getExe config.wrappers.fish.wrapper;

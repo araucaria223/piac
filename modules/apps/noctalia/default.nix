@@ -22,7 +22,7 @@
       })
     ];
 
-    provides = { config, ... }: {
+    integrations = { config, ... }: {
       niri = import ./_niri-integration.nix { inherit config lib; };
     };
 

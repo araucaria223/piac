@@ -18,14 +18,17 @@
       {
         name,
         wrapperModule,
-        provides ? { },
-        includes ? [ ],
-      }:
+        install ? true,
+        ...
+      }@args:
+      let
+        passthrough = builtins.removeAttrs args [
+          "name"
+          "wrapperModule"
+          "install"
+        ];
+      in
       {
-
-        inherit includes;
-        integrations = provides;
-
         nixos =
           {
             host,
@@ -51,11 +54,14 @@
             ];
           };
 
-        provides.to-users = { host, user }: {
-          user = { config, pkgs, ... }: {
-            packages = [ config.wrappers.${name}.wrapper ];
+        provides.to-users =
+          { host, user }:
+          lib.optionalAttrs install {
+            user = { config, pkgs, ... }: {
+              packages = [ config.wrappers.${name}.wrapper ];
+            };
           };
-        };
-      };
+      }
+      // passthrough;
   };
 }

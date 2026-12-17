@@ -2,7 +2,7 @@
   den.aspects.services.psst = den.batteries.wrap {
     name = "psst";
 
-    provides = { config, ... }: {
+    integrations = { config, ... }: {
       niri.settings =
         let
           psst = lib.getExe' config.wrappers.psst.wrapper;
