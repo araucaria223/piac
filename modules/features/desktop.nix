@@ -17,6 +17,8 @@
       editors.obsidian
       media.stremio
       media.mpv
+      luciole
+      luciole.file-picker
     ];
 
     user = { pkgs, ... }: {
