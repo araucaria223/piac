@@ -19,5 +19,7 @@
     }
   ];
 
-  den.default.includes = [ den.batteries.flake-scope ];
+  den.default.includes = [
+    den.batteries.inputs'
+  ];
 }
