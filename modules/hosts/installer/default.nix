@@ -1,4 +1,4 @@
-{ den, inputs, ... }: {
+{ den, self, ... }: {
   den.hosts.x86_64-linux.installer = { };
 
   den.aspects.installer = {
@@ -15,7 +15,7 @@
       }:
       {
         imports = [ "${modulesPath}/installer/cd-dvd/installation-cd-minimal.nix" ];
-        environment.etc."nixos-config".source = inputs.self;
+        environment.etc."nixos-config".source = self;
         environment.systemPackages = with pkgs; [
           disko
           nixos-facter
