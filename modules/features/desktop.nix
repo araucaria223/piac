@@ -5,6 +5,8 @@
       desktop.noctalia
       desktop.wlr-which-key
 
+      plymouth
+
       cursors.phinger
       fonts.jetbrains-mono
 

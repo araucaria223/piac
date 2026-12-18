@@ -12,6 +12,7 @@
     "import-tree": "github:denful/import-tree",
     "niri-pixelate-animation": "https://raw.githubusercontent.com/jgarza9788/niri-animation-collection/refs/heads/main/animations/pixelate.kdl",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz",
+    "plymouth-theme": "github:danieltallon/nix-packages",
     "treefmt": "github:numtide/treefmt-nix",
     "wrappers": "github:nix-community/nix-wrapper-modules"
   },
@@ -117,6 +118,15 @@
     "rev": "39b5f66b5e5b20ccd09f8bb68dfb44126068fe94",
     "narHash": "sha256-zsKOzohNknKI3FfrbWAdSFvq2di/VyGUHtca4IMzQO8=",
     "lastModified": 1797189117
+  },
+  "plymouth-theme": {
+    "type": "github",
+    "owner": "danieltallon",
+    "repo": "nix-packages",
+    "rev": "047ac76cc710926c59fdfa117b4ad7d89a0b819b",
+    "narHash": "sha256-woIkGML1+YUOZdJ9g1zvS83EzSI98Zve0mYkWMRhuyk=",
+    "lastModified": 1797518634,
+    "public": true
   },
   "treefmt": {
     "type": "github",

@@ -55,5 +55,8 @@ type = "fixed"
 url = "https://raw.githubusercontent.com/jgarza9788/niri-animation-collection/refs/heads/main/animations/pixelate.kdl"
 unpack = "file"
 
+[inputs.plymouth-theme]
+url = "github:danieltallon/nix-packages"
+
 [tack]
 recomposable = true
