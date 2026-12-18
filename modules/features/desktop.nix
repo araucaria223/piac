@@ -16,6 +16,7 @@
 
       editors.obsidian
       media.stremio
+      media.mpv
     ];
 
     user = { pkgs, ... }: {
