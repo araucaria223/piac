@@ -10,6 +10,7 @@
     "github-actions": "github:synapdeck/github-actions-nix",
     "impermanence": "github:nix-community/impermanence",
     "import-tree": "github:denful/import-tree",
+    "niri-pixelate-animation": "https://raw.githubusercontent.com/jgarza9788/niri-animation-collection/refs/heads/main/animations/pixelate.kdl",
     "nixpkgs": "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz",
     "treefmt": "github:numtide/treefmt-nix",
     "wrappers": "github:nix-community/nix-wrapper-modules"
@@ -103,6 +104,12 @@
     "narHash": "sha256-ljEMTXP/rH0tOvDzc9gzwww6KcHRPRnEHzd9lK48V7s=",
     "lastModified": 1788467110,
     "public": true
+  },
+  "niri-pixelate-animation": {
+    "type": "fixed",
+    "url": "https://raw.githubusercontent.com/jgarza9788/niri-animation-collection/refs/heads/main/animations/pixelate.kdl",
+    "sha256": "sha256-z2bn7AgZ9WNQOEj7iTN5rRE8X6Bw4YG5cjEWthMU1c4=",
+    "unpack": "file"
   },
   "nixpkgs": {
     "type": "tarball",

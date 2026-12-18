@@ -50,5 +50,10 @@ url = "github:numtide/treefmt-nix"
 [inputs.github-actions]
 url = "github:synapdeck/github-actions-nix"
 
+[inputs.niri-pixelate-animation]
+type = "fixed"
+url = "https://raw.githubusercontent.com/jgarza9788/niri-animation-collection/refs/heads/main/animations/pixelate.kdl"
+unpack = "file"
+
 [tack]
 recomposable = true

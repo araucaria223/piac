@@ -32,7 +32,7 @@
         ];
 
         settings = {
-          include = ./shaders/pixelate.kdl;
+          include = inputs.niri-pixelate-animation;
 
           xwayland-satellite.path = lib.getExe pkgs.xwayland-satellite;
 
