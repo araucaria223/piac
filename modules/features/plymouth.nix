@@ -15,7 +15,7 @@
           "rd.systemd.show_status=auto"
         ];
 
-        loader.timeout = 1;
+        loader.timeout = 0;
       };
     };
   };
