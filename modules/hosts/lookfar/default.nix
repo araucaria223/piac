@@ -21,6 +21,7 @@
       fingerprint
       nh
       direnv
+      fetchit
     ];
 
     nixos = {
