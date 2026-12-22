@@ -5,6 +5,7 @@ nixcom = "github:nix-community/{path}"
 [all_follow]
 nixpkgs = ["nixpkgs-lib", "nixpkgs"]
 import-tree = "import-tree"
+flake-parts = "flake-parts"
 
 [omit_inputs]
 names = ["flake-compat", "tack:cachix", "home-manager"]
@@ -49,6 +50,10 @@ url = "github:numtide/treefmt-nix"
 
 [inputs.github-actions]
 url = "github:synapdeck/github-actions-nix"
+
+[inputs.firefox-addons]
+url = "gitlab:rycee/nur-expressions"
+dir = "pkgs/firefox-addons"
 
 [inputs.niri-pixelate-animation]
 type = "fixed"

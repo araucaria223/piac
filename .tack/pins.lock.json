@@ -4,6 +4,7 @@
     "den": "github:denful/den",
     "den-diagram": "github:denful/den-diagram",
     "disko": "github:nix-community/disko",
+    "firefox-addons": "gitlab:rycee/nur-expressions",
     "flake-parts": "github:hercules-ci/flake-parts",
     "gen": "github:sini/gen",
     "git-hooks": "github:cachix/git-hooks.nix",
@@ -29,9 +30,9 @@
     "type": "github",
     "owner": "denful",
     "repo": "den",
-    "rev": "e57f32c11b4caf37611dbd7b215699a7efe1c225",
-    "narHash": "sha256-/bGNvKsAc9g3Zywp/q3qi8twc+caEyt6nmi4BIE5nw0=",
-    "lastModified": 1797622111,
+    "rev": "dd1467c9218e0b8aaf78de2c67180431e881e30c",
+    "narHash": "sha256-iMEqejZD84xKacuuNt63ENoyvcEvJ3nndMgIiQ7eJz4=",
+    "lastModified": 1797791428,
     "public": true
   },
   "den-diagram": {
@@ -52,6 +53,14 @@
     "lastModified": 1797487853,
     "public": true
   },
+  "firefox-addons": {
+    "type": "gitlab",
+    "owner": "rycee",
+    "repo": "nur-expressions",
+    "rev": "4399af791cdd56a245a302d60b1f5b01ebba9876",
+    "narHash": "sha256-jyWxfKEy76DB6YelLoBD+hHZllVOgApF6eOqzj9HMVQ=",
+    "lastModified": 1797825775
+  },
   "flake-parts": {
     "type": "github",
     "owner": "hercules-ci",
@@ -65,9 +74,9 @@
     "type": "github",
     "owner": "sini",
     "repo": "gen",
-    "rev": "3fc12367125ac4729f5203f061a158033e98746c",
-    "narHash": "sha256-mK+9wqV21661aPeL1gDqnHS6XCzXsZjWHAoYveRon1U=",
-    "lastModified": 1797654744,
+    "rev": "354aa0e51e19c4a686e88bf402a9540ed50c8447",
+    "narHash": "sha256-0cjH4JwW5SMI84+dPkeBl+jFOrwJf0yfY6toHCHvmho=",
+    "lastModified": 1797788289,
     "public": true
   },
   "git-hooks": {
@@ -123,9 +132,9 @@
     "type": "github",
     "owner": "danieltallon",
     "repo": "nix-packages",
-    "rev": "047ac76cc710926c59fdfa117b4ad7d89a0b819b",
-    "narHash": "sha256-woIkGML1+YUOZdJ9g1zvS83EzSI98Zve0mYkWMRhuyk=",
-    "lastModified": 1797518634,
+    "rev": "060cadc60c5a9f639facf7fe6fb01d7c7a276574",
+    "narHash": "sha256-xZ1OaulaDodvGQ76JXRZRystruSr8Gx9fafJaIgD59U=",
+    "lastModified": 1797820699,
     "public": true
   },
   "treefmt": {

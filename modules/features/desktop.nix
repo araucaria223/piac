@@ -21,6 +21,8 @@
       media.mpv
       luciole
       luciole.file-picker
+
+      librewolf
     ];
 
     user = { pkgs, ... }: {
