@@ -19,6 +19,7 @@
         name,
         wrapperModule,
         install ? true,
+        sandbox ? null,
         ...
       }@args:
       let
@@ -26,32 +27,57 @@
           "name"
           "wrapperModule"
           "install"
+          "sandbox"
         ];
       in
       {
         nixos =
           {
             host,
+            pkgs,
             config,
             integrations,
             ...
           }:
-          {
-            imports = [
-              (inputs.wrappers.lib.getInstallModule {
-                inherit name;
-                value = [
-                  {
-                    options.theme = lib.mkOption {
-                      default = den.batteries.theme host.settings.theme.slug;
-                    };
-                  }
+          let
+            mkNixPak = inputs.nixpak.lib.nixpak {
+              inherit (pkgs) lib;
+              inherit pkgs;
+            };
 
-                  wrapperModule
-                ]
-                ++ map (e: e.${name} or { }) integrations;
-              })
-            ];
+            evaluated = inputs.wrappers.lib.evalModules {
+              modules = [
+                {
+                  config.pkgs = pkgs;
+
+                  options.theme = lib.mkOption {
+                    default = den.batteries.theme host.settings.theme.slug;
+                  };
+                }
+
+                wrapperModule
+              ]
+              ++ map (e: e.${name} or { }) integrations;
+            };
+
+            wrapper =
+              if sandbox == null then
+                evaluated.config.wrapper
+              else
+                (mkNixPak {
+                  config = { sloth, ... }: {
+                    imports = [ sandbox ];
+                    app.package = evaluated.config.wrapper;
+                  };
+                }).config.env;
+          in
+          {
+            options.wrappers.${name}.wrapper = lib.mkOption {
+              type = lib.types.package;
+              readOnly = true;
+            };
+
+            config.wrappers.${name}.wrapper = wrapper;
           };
 
         provides.to-users =

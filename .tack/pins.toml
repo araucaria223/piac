@@ -39,6 +39,9 @@ url = "nixcom:disko"
 [inputs.wrappers]
 url = "nixcom:nix-wrapper-modules"
 
+[inputs.nixpak]
+url = "github:nixpak/nixpak"
+
 [inputs.basix]
 url = "github:notashelf/basix"
 
