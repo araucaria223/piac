@@ -12,6 +12,7 @@
   den.aspects.lookfar = {
     includes = with den.aspects; [
       impermanence
+      fwupd
 
       security
       desktop
@@ -22,6 +23,11 @@
       nh
       direnv
       fetchit
+    ];
+
+    # TODO: identify which settings could be moved to a laptop aspect
+    persist.system.directories = [
+      "/var/lib/systemd/backlight"
     ];
 
     nixos = {
