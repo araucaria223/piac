@@ -2,6 +2,14 @@
   den.aspects.shells.fish = den.batteries.wrap {
     name = "fish";
 
+    includes = [
+      ({ host, user }: {
+        persist.home.directories = [
+          ".local/share/fish"
+        ];
+      })
+    ];
+
     integrations =
       { config, ... }:
       let
