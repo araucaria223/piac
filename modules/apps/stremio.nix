@@ -46,17 +46,13 @@
 
         gpu.provider = lib.mkForce "nixos";
 
-        timeZone = {
-          enable = true;
-          provider = "host";
-        };
+        timeZone.enable = true;
 
         dbus.policies = {
           "org.kde.StatusNotifierWatcher" = "talk";
         };
 
         bubblewrap = {
-          extraStorePaths = [ portal-xdg-open ];
           sockets.pulse = lib.mkForce false;
 
           env.PATH = sloth.concat [
@@ -64,12 +60,8 @@
             (sloth.envOr "PATH" "/var/empty")
           ];
 
-          bind.rw = lib.mkBefore [
+          bind.rw = [
             (sloth.mkdir (sloth.concat' sloth.runtimeDir "/stremio-service"))
-            [
-              (sloth.mkdir sloth.appCacheDir)
-              sloth.xdgCacheHome
-            ]
             [
               (sloth.mkdir (sloth.concat' sloth.appDataDir "/stremio-server"))
               (sloth.concat' sloth.homeDir "/.stremio-server")
@@ -86,8 +78,7 @@
 
       ({ host, user }: {
         persist.home.directories = [
-          ".stremio-server"
-          ".local/share/stremio"
+          ".var/app/com.Stremio.Service"
         ];
       })
     ];
