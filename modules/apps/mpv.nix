@@ -2,6 +2,14 @@
   den.aspects.media.mpv = den.batteries.wrap {
     name = "mpv";
 
+    includes = [
+      ({ host, user }: {
+        persist.home.directories = [
+          ".local/state/mpv"
+        ];
+      })
+    ];
+
     integrations = { config, ... }: {
       wlr-which-key.media = [
         {
