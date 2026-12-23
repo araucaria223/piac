@@ -2,12 +2,10 @@
   den.aspects.desktop.noctalia = den.batteries.wrap {
     name = "noctalia";
     includes = [
+      den.aspects.power
+
       ({ host }: {
-        nixos.services = {
-          upower.enable = true;
-          power-profiles-daemon.enable = true;
-          libinput.enable = true;
-        };
+        nixos.services.libinput.enable = true;
       })
 
       ({ host, user }: {
