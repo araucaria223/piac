@@ -10,6 +10,13 @@
       })
     ];
 
+    nixos = { config, ... }: {
+      programs.librewolf = {
+        enable = true;
+        package = config.wrappers.librewolf.wrapper;
+      };
+    };
+
     wrapperModule =
       {
         config,
