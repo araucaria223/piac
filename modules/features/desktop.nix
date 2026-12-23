@@ -24,6 +24,15 @@
       luciole.file-picker
 
       librewolf
+
+      ({ host, user }: {
+        persist.home.directories = [
+          "Documents"
+          "Downloads"
+          "Projects"
+          "Media"
+        ];
+      })
     ];
 
     user = { pkgs, ... }: {
