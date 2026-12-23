@@ -65,6 +65,7 @@
                 evaluated.config.wrapper
               else
                 (mkNixPak {
+                  specialArgs.npmod = inputs.nixpak.nixpakModules;
                   config = { sloth, ... }: {
                     imports = [ sandbox ];
                     app.package = evaluated.config.wrapper;
