@@ -30,7 +30,9 @@
           "Documents"
           "Downloads"
           "Projects"
-          "Media"
+          "Pictures"
+          "Videos"
+          "Music"
         ];
       })
     ];
