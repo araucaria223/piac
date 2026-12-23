@@ -2,6 +2,14 @@
   den.aspects.librewolf = den.batteries.wrap {
     name = "librewolf";
 
+    includes = [
+      ({ host, user }: {
+        persist.home.directories = [
+          ".config/librewolf"
+        ];
+      })
+    ];
+
     wrapperModule =
       {
         config,
