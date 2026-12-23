@@ -11,7 +11,7 @@
       (den.batteries.unfree [ "obsidian" ])
 
       ({ host, user }: {
-        persist.home.directories = [ ".var/app/md.obsidian.Obsidian" ];
+        persist.home.directories = [ ".var/app/md.obsidian.Obsidian/config/obsidian" ];
       })
     ];
 
