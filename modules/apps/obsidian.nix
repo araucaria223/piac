@@ -11,7 +11,7 @@
       (den.batteries.unfree [ "obsidian" ])
 
       ({ host, user }: {
-        persist.home.directories = [ ".config/obsidian" ];
+        persist.home.directories = [ ".var/app/md.obsidian.Obsidian" ];
       })
     ];
 
@@ -44,18 +44,12 @@
         bubblewrap = {
           bind.rw = lib.mkBefore [
             [
-              (sloth.mkdir sloth.appCacheDir)
-              sloth.xdgCacheHome
-            ]
-            [
               (sloth.mkdir (sloth.concat' sloth.appConfigDir "/obsidian"))
               (sloth.concat' sloth.xdgConfigHome "/obsidian")
             ]
-            [
-              (sloth.mkdir (sloth.concat' sloth.appCacheDir "/tmp"))
-              "/tmp"
-            ]
           ];
+
+          tmpfs = [ "/tmp" ];
         };
       };
 
