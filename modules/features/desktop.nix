@@ -13,6 +13,7 @@
       shells.fish
       terminals.foot
       terminals.kitty
+      nnn
 
       services.psst
 
