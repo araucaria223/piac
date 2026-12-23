@@ -25,31 +25,39 @@
       ];
     };
 
-    sandbox = { sloth, pkgs, ... }: {
-      imports = with inputs.nixpak.nixpakModules; [
-        gui-base
-        # network
-      ];
-
-      gpu.provider = lib.mkForce "nixos";
-
-      bubblewrap = {
-        bind.rw = lib.mkBefore [
-          [
-            (sloth.mkdir sloth.appCacheDir)
-            sloth.xdgCacheHome
-          ]
-          [
-            (sloth.mkdir (sloth.concat' sloth.appConfigDir "/obsidian"))
-            (sloth.concat' sloth.xdgConfigHome "/obsidian")
-          ]
-          [
-            (sloth.mkdir (sloth.concat' sloth.appCacheDir "/tmp"))
-            "/tmp"
-          ]
+    sandbox =
+      {
+        sloth,
+        npmod,
+        pkgs,
+        ...
+      }:
+      {
+        imports = [
+          npmod.gui-base
+          npmod.network
         ];
+
+        gpu.provider = lib.mkForce "nixos";
+        flatpak.appId = "md.obsidian.Obsidian";
+
+        bubblewrap = {
+          bind.rw = lib.mkBefore [
+            [
+              (sloth.mkdir sloth.appCacheDir)
+              sloth.xdgCacheHome
+            ]
+            [
+              (sloth.mkdir (sloth.concat' sloth.appConfigDir "/obsidian"))
+              (sloth.concat' sloth.xdgConfigHome "/obsidian")
+            ]
+            [
+              (sloth.mkdir (sloth.concat' sloth.appCacheDir "/tmp"))
+              "/tmp"
+            ]
+          ];
+        };
       };
-    };
 
     wrapperModule = { wlib, pkgs, ... }: {
       imports = [ wlib.modules.default ];
