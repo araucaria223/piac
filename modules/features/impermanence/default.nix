@@ -37,6 +37,9 @@
         ];
         directories = [
           "/var/lib/nixos"
+
+          "/var/log/journal"
+          "/var/lib/systemd/coredump"
         ];
       };
     };
