@@ -45,8 +45,6 @@
     };
 
     nixos = {
-      programs.firefox.enable = true;
-
       environment.sessionVariables = {
         XDG_DATA_HOME = "$HOME/.local/share";
         XDG_STATE_HOME = "$HOME/.local/state";
