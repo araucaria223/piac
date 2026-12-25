@@ -1,19 +1,15 @@
 { den, lib, ... }: {
   den.aspects.media.stremio = den.batteries.wrap {
-    name = "stremio";
+    name = "stremio-service";
+
     integrations = { config, ... }: {
       wlr-which-key.media = [
         {
           key = "s";
           desc = "Stremio";
-          cmd = lib.getExe config.wrappers.stremio.wrapper;
+          cmd = lib.getExe config.wrappers.stremio-service.wrapper;
         }
       ];
-    };
-
-    wrapperModule = { wlib, pkgs, ... }: {
-      imports = [ wlib.modules.default ];
-      package = pkgs.stremio-service;
     };
 
     # hacky and bad bubblewrap
