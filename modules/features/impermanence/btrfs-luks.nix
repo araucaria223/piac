@@ -16,6 +16,11 @@
       description = "Number of previous root snapshots to retain";
     };
 
+    settings.swapSize = lib.mkOption {
+      type = lib.types.str;
+      description = "Swapfile size for hibernation";
+    };
+
     nixos =
       {
         host,
@@ -36,11 +41,14 @@
         # Initrd service to swap root for a blank snapshot
         boot.initrd.supportedFilesystems = [ "btrfs" ];
 
-        boot.initrd.systemd.services.rollback-root = {
+        boot.initrd.systemd.services.rollback-root = lib.mkIf host.settings.impermanence.wipeRootOnBoot {
           description = "Rollback root subvolume to blank snapshot";
           wantedBy = [ "initrd.target" ];
           before = [ "sysroot.mount" ];
-          after = [ "dev-mapper-${settings.luksName}.device" ];
+          after = [
+            "dev-mapper-${settings.luksName}.device"
+            "local-fs-pre.target"
+          ];
           requires = [ "dev-mapper-${settings.luksName}.device" ];
           unitConfig.DefaultDependencies = "no";
           path = with pkgs; [
@@ -53,24 +61,34 @@
           script = ''
             # bash
                        mkdir -p /mnt
-                       mount -t btrfs -o subvol=/ ${device} /mnt
+                       cleanup() {
+                        umount /mnt 2>/dev/null || true
+                       }
+                       trap cleanup EXIT
+
+                       mount -t btrfs -o subvol=/ ${lib.escapeShellArg device} /mnt
 
                        # Guard: blank snapshot must exist
                        if ! btrfs subvolume show /mnt/${blankSnapshot} >/dev/null 2>&1; then
                          echo "rollback: ${blankSnapshot} missing, leaving current root in place" >&2
-                         umount /mnt
                          exit 0
                        fi
 
                        # Guard: only roll back if a root subvolume exists
                        if btrfs subvolume show /mnt/root >/dev/null 2>&1; then
                          timestamp=$(date +%Y%m%d-%H%M%S)
-                         btrfs subvolume snapshot -r "/mnt/root" "/mnt/${snapshotPrefix}$timestamp"  
-                         btrfs subvolume delete "/mnt/root"
+                         target="/mnt/${snapshotPrefix}$timestamp"
+                         suffix=0
+                         while [ -e "$target" ]; do
+                           suffix=$((suffix + 1))
+                           target="/mnt/${snapshotPrefix}$timestamp-$suffix"
+                         done
+
+                         btrfs subvolume snapshot -r "/mnt/root" "$target"  
+                         btrfs subvolume delete -R "/mnt/root"
                        fi
                        
                        btrfs subvolume snapshot /mnt/${blankSnapshot} /mnt/root
-                       umount /mnt
           '';
         };
 
@@ -91,21 +109,25 @@
             in
             ''
               # bash
-                         mkdir -p ${rootDir}
-                         mount -t btrfs -o subvol=/ ${device} ${rootDir}
+                         rootDir="/run/btrfs-root"
+                         cleanup() {
+                          umount "$rootDir" 2>/dev/null || true
+                          rmdir "$rootDir" 2>/dev/null || true
+                         }
+                         trap cleanup EXIT
+
+                         mkdir -p "$rootDir"
+                         mount -t btrfs -o subvol=/ ${lib.escapeShellArg device} "$rootDir"
 
                          # List snapshots oldest-first, keep newest N, delete rest
-                         btrfs subvolume list -o --sort=ogen ${rootDir} \
+                         btrfs subvolume list -o --sort=ogen "$rootDir" \
                          | awk '{print $NF}' \
-                         | grep -E '^${snapshotPrefix}[0-9]' \
+                         | grep -E '^${snapshotPrefix}[0-9]{8}-[0-9]{6}(-[0-9]+)?$' \
                          | head -n -${toString settings.keepSnapshots} \
                          | while read -r snap; do
-                             btrfs property set -ts "${rootDir}/$snap" ro false  
-                             btrfs subvolume delete "${rootDir}/$snap" || true
+                             btrfs property set -ts "$rootDir/$snap" ro false  
+                             btrfs subvolume delete "$rootDir/$snap" || true
                            done || true
-                         
-                         umount ${rootDir}
-                         rmdir ${rootDir}
             '';
         };
 
@@ -188,7 +210,7 @@
 
                     "/swap" = {
                       mountpoint = "/.swapvol";
-                      swap.swapfile.size = "2M";
+                      swap.swapfile.size = settings.swapSize;
                     };
                   };
               };

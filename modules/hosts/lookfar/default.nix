@@ -3,7 +3,10 @@
     users.araucaria = { };
 
     settings = {
-      impermanence.btrfs-luks.device = "/dev/vda";
+      impermanence.btrfs-luks = {
+        device = "/dev/nvme0n1";
+        swapSize = "18G";
+      };
       impermanence.wipeRootOnBoot = true;
       theme.slug = "everforest";
     };
@@ -41,6 +44,11 @@
       virtualisation.vmVariantWithDisko = {
         hardware.graphics.enable = true;
         hardware.facter.enable = lib.mkForce false;
+
+        disko.devices.disk.main = {
+          device = lib.mkForce "/dev/vda";
+          content.partitions.luks.content.passwordFile = lib.mkForce "${pkgs.writeText "secret" "test"}";
+        };
 
         virtualisation = {
           graphics = true;
