@@ -10,6 +10,49 @@
       })
     ];
 
+    sandbox =
+      {
+        sloth,
+        npmod,
+        pkgs,
+        lib,
+        ...
+      }:
+      {
+        imports = [
+          npmod.gui-base
+          npmod.network
+        ];
+
+        flatpak.appId = "io.gitlab.librewolf-community";
+
+        gpu.provider = lib.mkForce "nixos";
+
+        dbus.policies = {
+          "org.freedesktop.Notifications" = "talk";
+          "org.mpris.MediaPlayer2.librewolf" = "own";
+          "org.mpris.MediaPlayer2.firefox" = "own";
+        };
+
+        bubblewrap = {
+          bind.rw = [
+            [
+              (sloth.mkdir (sloth.concat' sloth.appConfigDir "/librewolf"))
+              (sloth.concat' sloth.xdgConfigHome "/librewolf")
+            ]
+
+            [
+              (sloth.mkdir (sloth.concat' sloth.appDataDir "/librewolf"))
+              (sloth.concat' sloth.xdgDataHome "/librewolf")
+            ]
+
+            (sloth.mkdir sloth.xdgDownloadDir)
+          ];
+
+          tmpfs = [ "/tmp" ];
+        };
+      };
+
     wrapperModule =
       {
         config,
