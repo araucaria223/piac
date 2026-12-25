@@ -8,7 +8,10 @@
     provides.to-hosts.nixos = {
       users.users.${user.userName}.hashedPasswordFile = "/persist/secrets/araucaria-password";
       virtualisation.vmVariantWithDisko = {
-        users.users.${user.userName}.password = "password";
+        users.users.${user.userName} = {
+          hashedPasswordFile = lib.mkForce null;
+          password = "password";
+        };
       };
     };
   };

@@ -34,7 +34,10 @@
     ];
 
     nixos = { pkgs, ... }: {
-      boot.loader.systemd-boot.enable = true;
+      boot.loader = {
+        systemd-boot.enable = true;
+        efi.canTouchEfiVariables = true;
+      };
 
       hardware.facter = {
         enable = true;
