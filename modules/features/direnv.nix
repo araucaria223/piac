@@ -2,7 +2,7 @@
   den.aspects.direnv = {
     includes = [
       ({ host, user }: {
-        persist.home.direcotries = [
+        persist.home.directories = [
           ".local/share/direnv"
         ];
       })
