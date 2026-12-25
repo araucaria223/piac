@@ -24,6 +24,7 @@
       luciole.file-picker
 
       librewolf
+      qbittorrent
 
       ({ host, user }: {
         persist.home.directories = [
@@ -39,7 +40,6 @@
 
     user = { pkgs, ... }: {
       packages = with pkgs; [
-        qbittorrent
         keepassxc
       ];
     };
