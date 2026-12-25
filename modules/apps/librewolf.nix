@@ -5,7 +5,8 @@
     includes = [
       ({ host, user }: {
         persist.home.directories = [
-          ".config/librewolf"
+          ".var/app/io.gitlab.librewolf-community/config/librewolf"
+          ".var/app/io.gitlab.librewolf-community/data/librewolf"
         ];
       })
     ];
