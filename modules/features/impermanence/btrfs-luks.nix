@@ -103,32 +103,28 @@
           ];
           serviceConfig.Type = "oneshot";
           enableStrictShellChecks = true;
-          script =
-            let
-              rootDir = "/run/btrfs-root";
-            in
-            ''
-              # bash
-                         rootDir="/run/btrfs-root"
-                         cleanup() {
-                          umount "$rootDir" 2>/dev/null || true
-                          rmdir "$rootDir" 2>/dev/null || true
-                         }
-                         trap cleanup EXIT
+          script = ''
+            # bash
+                       rootDir="/run/btrfs-root"
+                       cleanup() {
+                        umount "$rootDir" 2>/dev/null || true
+                        rmdir "$rootDir" 2>/dev/null || true
+                       }
+                       trap cleanup EXIT
 
-                         mkdir -p "$rootDir"
-                         mount -t btrfs -o subvol=/ ${lib.escapeShellArg device} "$rootDir"
+                       mkdir -p "$rootDir"
+                       mount -t btrfs -o subvol=/ ${lib.escapeShellArg device} "$rootDir"
 
-                         # List snapshots oldest-first, keep newest N, delete rest
-                         btrfs subvolume list -o --sort=ogen "$rootDir" \
-                         | awk '{print $NF}' \
-                         | grep -E '^${snapshotPrefix}[0-9]{8}-[0-9]{6}(-[0-9]+)?$' \
-                         | head -n -${toString settings.keepSnapshots} \
-                         | while read -r snap; do
-                             btrfs property set -ts "$rootDir/$snap" ro false  
-                             btrfs subvolume delete "$rootDir/$snap" || true
-                           done || true
-            '';
+                       # List snapshots oldest-first, keep newest N, delete rest
+                       btrfs subvolume list -o --sort=ogen "$rootDir" \
+                       | awk '{print $NF}' \
+                       | grep -E '^${snapshotPrefix}[0-9]{8}-[0-9]{6}(-[0-9]+)?$' \
+                       | head -n -${toString settings.keepSnapshots} \
+                       | while read -r snap; do
+                           btrfs property set -ts "$rootDir/$snap" ro false  
+                           btrfs subvolume delete -R "$rootDir/$snap" || true
+                         done || true
+          '';
         };
 
         systemd.timers.prune-root-snapshots = {
