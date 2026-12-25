@@ -6,6 +6,7 @@
       desktop.wlr-which-key
 
       plymouth
+      pipewire
 
       cursors.phinger
       fonts.jetbrains-mono
