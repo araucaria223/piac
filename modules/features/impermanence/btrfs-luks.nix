@@ -165,7 +165,7 @@
             content = {
               type = "luks";
               name = settings.luksName;
-              passwordFile = "${pkgs.writeText "secret" "test"}";
+              askPassword = true;
               settings.allowDiscards = true;
               content = {
                 type = "btrfs";

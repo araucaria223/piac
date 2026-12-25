@@ -57,7 +57,10 @@
 
         disko.devices.disk.main = {
           device = lib.mkForce "/dev/vda";
-          content.partitions.luks.content.passwordFile = lib.mkForce "${pkgs.writeText "secret" "test"}";
+          content.partitions.luks.content = {
+            askPassword = lib.mkForce false;
+            passwordFile = lib.mkForce "${pkgs.writeText "secret" "test"}";
+          };
         };
 
         virtualisation = {
