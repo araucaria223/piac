@@ -74,7 +74,7 @@
 
       ({ host, user }: {
         persist.home.directories = [
-          ".var/app/com.Stremio.Service"
+          ".var/app/com.stremio.Service"
         ];
       })
     ];
