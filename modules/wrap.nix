@@ -17,7 +17,7 @@
       _self:
       {
         name,
-        wrapperModule,
+        wrapperModule ? null,
         install ? true,
         sandbox ? null,
         ...
@@ -45,30 +45,34 @@
               inherit pkgs;
             };
 
-            evaluated = inputs.wrappers.lib.evalModules {
-              modules = [
-                {
-                  config.pkgs = pkgs;
+            basePackage =
+              if wrapperModule == null then
+                pkgs.${name}
+              else
+                (inputs.wrappers.lib.evalModules {
+                  modules = [
+                    {
+                      config.pkgs = pkgs;
 
-                  options.theme = lib.mkOption {
-                    default = den.batteries.theme host.settings.theme.slug;
-                  };
-                }
+                      options.theme = lib.mkOption {
+                        default = den.batteries.theme host.settings.theme.slug;
+                      };
+                    }
 
-                wrapperModule
-              ]
-              ++ map (e: e.${name} or { }) integrations;
-            };
+                    wrapperModule
+                  ]
+                  ++ map (e: e.${name} or { }) integrations;
+                }).config.wrapper;
 
-            wrapper =
+            finalPackage =
               if sandbox == null then
-                evaluated.config.wrapper
+                basePackage
               else
                 (mkNixPak {
                   specialArgs.npmod = inputs.nixpak.nixpakModules;
                   config = { sloth, ... }: {
                     imports = [ sandbox ];
-                    app.package = evaluated.config.wrapper;
+                    app.package = lib.mkDefault basePackage;
                   };
                 }).config.env;
           in
@@ -78,7 +82,7 @@
               readOnly = true;
             };
 
-            config.wrappers.${name}.wrapper = wrapper;
+            config.wrappers.${name}.wrapper = finalPackage;
           };
 
         provides.to-users =
