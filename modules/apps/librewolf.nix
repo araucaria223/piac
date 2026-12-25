@@ -10,13 +10,6 @@
       })
     ];
 
-    nixos = { config, ... }: {
-      programs.librewolf = {
-        enable = true;
-        package = config.wrappers.librewolf.wrapper;
-      };
-    };
-
     wrapperModule =
       {
         config,
@@ -31,7 +24,7 @@
           extraPolicies = {
             ExtensionSettings =
               let
-                addons = with inputs.firefox-addons.packages.x86_64-linux; [
+                addons = with inputs.firefox-addons.packages.${pkgs.stdenv.hostPlatform.system}; [
                   tridactyl
                   sponsorblock
                   keepassxc-browser
