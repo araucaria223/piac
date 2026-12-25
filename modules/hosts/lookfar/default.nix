@@ -4,7 +4,7 @@
 
     settings = {
       impermanence.btrfs-luks = {
-        device = "/dev/nvme0n1";
+        device = "/dev/disk/by-id/nvme-WD_BLACK_SN850X_1000GB_224063800121";
         swapSize = "18G";
       };
       impermanence.wipeRootOnBoot = true;
@@ -33,13 +33,23 @@
       "/var/lib/systemd/backlight"
     ];
 
-    nixos = {
+    nixos = { pkgs, ... }: {
       boot.loader.systemd-boot.enable = true;
 
       hardware.facter = {
         enable = true;
         reportPath = ./facter.json;
       };
+
+      # TODO: decide where this should go
+      services.userborn = {
+        enable = true;
+        importLegacyState = false;
+      };
+      users.mutableUsers = false;
+
+      time.timeZone = "Europe/London";
+      i18n.defaultLocale = "en_GB.UTF-8";
 
       virtualisation.vmVariantWithDisko = {
         hardware.graphics.enable = true;
