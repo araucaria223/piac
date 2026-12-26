@@ -4,6 +4,7 @@
   den.aspects.installer = {
     includes = [
       den.aspects.shells.fish
+      den.aspects.wireless
     ];
 
     nixos =
@@ -19,6 +20,7 @@
         environment.systemPackages = with pkgs; [
           disko
           nixos-facter
+          mkpasswd
         ];
 
         users.users.nixos.shell = config.wrappers.fish.wrapper;
