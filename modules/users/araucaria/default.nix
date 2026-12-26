@@ -1,4 +1,4 @@
-{ den, ... }: {
+{ den, lib, ... }: {
   den.aspects.araucaria = { user }: {
     includes = [
       den.batteries.host-aspects
