@@ -26,6 +26,9 @@
       nh
       direnv
       fetchit
+
+      input.trackpad
+      input.elecom-huge
     ];
 
     # TODO: identify which settings could be moved to a laptop aspect

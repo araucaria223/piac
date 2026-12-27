@@ -43,19 +43,6 @@
           input = {
             keyboard.xkb.layout = "us";
 
-            touchpad = {
-              tap = _: { };
-              dwt = _: { };
-              dwtp = _: { };
-              click-method = "clickfinger";
-              drag = true;
-            };
-
-            trackball = {
-              scroll-method = "on-button-down";
-              scroll-button = 279;
-            };
-
             focus-follows-mouse = _: { };
           };
 
