@@ -34,6 +34,7 @@
         nixos =
           {
             host,
+            inputs',
             pkgs,
             config,
             integrations,
@@ -57,6 +58,8 @@
                       options.theme = lib.mkOption {
                         default = den.batteries.theme host.settings.theme.slug;
                       };
+
+                      config._module.args.inputs' = inputs';
                     }
 
                     wrapperModule
