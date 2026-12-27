@@ -9,6 +9,7 @@
     inputs.flake-parts.lib.mkFlake
       {
         inherit inputs;
+        # Awaiting removal https://github.com/hercules-ci/flake-parts/pull/357
         self = self // {
           inherit inputs;
         };
