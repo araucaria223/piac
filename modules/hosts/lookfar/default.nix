@@ -29,6 +29,8 @@
 
       input.trackpad
       input.elecom-huge
+
+      driftwm
     ];
 
     # TODO: identify which settings could be moved to a laptop aspect

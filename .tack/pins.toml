@@ -66,5 +66,8 @@ unpack = "file"
 [inputs.plymouth-theme]
 url = "github:danieltallon/nix-packages"
 
+[inputs.driftwm]
+url = "github:malbiruk/driftwm"
+
 [tack]
 recomposable = true

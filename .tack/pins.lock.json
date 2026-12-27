@@ -4,6 +4,7 @@
     "den": "github:denful/den",
     "den-diagram": "github:denful/den-diagram",
     "disko": "github:nix-community/disko",
+    "driftwm": "github:malbiruk/driftwm",
     "firefox-addons": "gitlab:rycee/nur-expressions",
     "flake-parts": "github:hercules-ci/flake-parts",
     "gen": "github:sini/gen",
@@ -52,6 +53,15 @@
     "rev": "a4a30114d91417e1cb2e211418eb8a952cbfd760",
     "narHash": "sha256-VIwO+hqaTPucB9gInsZNw3VCpLr+irPc+nq6IVZhpAc=",
     "lastModified": 1797487853,
+    "public": true
+  },
+  "driftwm": {
+    "type": "github",
+    "owner": "malbiruk",
+    "repo": "driftwm",
+    "rev": "0a4a29ad979ad5d32f114db52d0795b4d45a7701",
+    "narHash": "sha256-OmfMOoKnVIXfqQrXpSKalsMMupFui4xMZRgPdMy7zbM=",
+    "lastModified": 1798371425,
     "public": true
   },
   "firefox-addons": {
